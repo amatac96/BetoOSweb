@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BetoOS — a clean, console-only server OS built on Debian 13</title>
+  <meta name="description" content="BetoOS is a clean, console-only Linux server OS built on Debian 13 Trixie, made for a homelab. Now in public beta: 1.0.0-beta.1.">
+  <meta property="og:title" content="BetoOS 1.0.0-beta.1">
+  <meta property="og:description" content="A clean, console-only server OS built on Debian 13. Public beta.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="beta-strip">⚠ BetoOS is in <strong>beta</strong> (1.0.0-beta.1). Try it on a spare machine or a VM, not on anything you can't afford to wipe.</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><span class="g">beto@os</span>:<span class="b">~</span>$</a>
+    <nav class="nav">
+      <a href="#what">What</a>
+      <a href="#look">Screens</a>
+      <a href="#inside">Inside</a>
+      <a href="#compare">Differences</a>
+      <a href="#install">Install</a>
+      <a href="#license">License</a>
+      <a class="cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+<pre class="ascii" aria-label="BetoOS">██████╗ ███████╗████████╗ ██████╗      ██████╗ ███████╗
+██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗    ██╔═══██╗██╔════╝
+██████╔╝█████╗     ██║   ██║   ██║    ██║   ██║███████╗
+██╔══██╗██╔══╝     ██║   ██║   ██║    ██║   ██║╚════██║
+██████╔╝███████╗   ██║   ╚██████╔╝    ╚██████╔╝███████║
+╚═════╝ ╚══════╝   ╚═╝    ╚═════╝      ╚═════╝ ╚══════╝</pre>
+    <div><span class="badge">BETA 1 · 1.0.0-beta.1</span></div>
+    <h1>A clean server OS. Nothing extra.</h1>
+    <p class="lead">BetoOS is a console-only Linux server built on Debian 13 “Trixie”. It installs in a few minutes, starts with SSH and a firewall ready, and leaves the rest of the machine for what you actually want to run.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.0.0-beta.1/betoos-1.0.0-beta.1-amd64.hybrid.iso">↓ Download Beta 1 (ISO, 1.0 GB)</a>
+      <a class="btn" href="#look">See it running</a>
+    </div>
+    <p class="small">64-bit (amd64) · UEFI · Secure Boot · GPL-3.0</p>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="kicker">// what it is</p>
+    <h2>A small, honest base for a home server</h2>
+    <p class="sub">BetoOS started as the operating system for one homelab box: a Dell OptiPlex with an i3, 8 GB of RAM and a 128 GB SSD. The idea is simple: take Debian, remove the guesswork, and ship only what a headless server needs on day one.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Console only</h3>
+        <p>No desktop, no snap, no extra services running in the background. You get a login prompt, SSH and a tidy summary of your server.</p>
+      </div>
+      <div class="card">
+        <h3>Installs itself</h3>
+        <p>The installer asks for a hostname, a user and a password. Disk layout, packages and repositories are decided for you.</p>
+      </div>
+      <div class="card">
+        <h3>Debian underneath</h3>
+        <p>Every package comes from Debian 13. Security updates arrive automatically from Debian; BetoOS updates come from its own signed repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <p class="kicker">// what it looks like</p>
+    <h2>Screens</h2>
+    <p class="sub">BetoOS has no graphics, so these are the real screens as text. The banner is green on the console.</p>
+
+    <div class="shots">
+      <div class="term wide">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>tty1 — login screen</span></div>
+<pre><span class="g">██████╗ ███████╗████████╗ ██████╗      ██████╗ ███████╗
+██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗    ██╔═══██╗██╔════╝
+██████╔╝█████╗     ██║   ██║   ██║    ██║   ██║███████╗
+██╔══██╗██╔══╝     ██║   ██║   ██║    ██║   ██║╚════██║
+██████╔╝███████╗   ██║   ╚██████╔╝    ╚██████╔╝███████║
+╚═════╝ ╚══════╝   ╚═╝    ╚═════╝      ╚═════╝ ╚══════╝</span>
+
+BetoOS 1.0.0-beta.1  betoos  tty1
+IP: 192.168.0.140
+
+betoos login: <span class="cursor-text">_</span></pre>
+      </div>
+
+      <div class="term wide">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>alberto@betoos: ~ — beto status (shown after every login)</span></div>
+<pre><span class="g">██████╗ ███████╗████████╗ ██████╗      ██████╗ ███████╗
+██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗    ██╔═══██╗██╔════╝
+██████╔╝█████╗     ██║   ██║   ██║    ██║   ██║███████╗
+██╔══██╗██╔══╝     ██║   ██║   ██║    ██║   ██║╚════██║
+██████╔╝███████╗   ██║   ╚██████╔╝    ╚██████╔╝███████║
+╚═════╝ ╚══════╝   ╚═╝    ╚═════╝      ╚═════╝ ╚══════╝</span>
+
+  <span class="g">OS        </span> BetoOS 1.0.0-beta.1
+  <span class="g">Host      </span> betoos
+  <span class="g">Kernel    </span> 6.12.121+deb13-amd64
+  <span class="g">IP        </span> 192.168.0.140
+  <span class="g">Uptime    </span> 2 hours, 14 minutes
+  <span class="g">Load      </span> 0.02 0.04 0.01  <span class="d">(4 cores)</span>
+  <span class="g">Memory    </span> 0.3 GB / 7.6 GB (4%)
+  <span class="g">Swap      </span> 0.0 GB / 4.0 GB
+  <span class="g">Disk /    </span> 1.4G / 112G (2%)
+  <span class="g">Firewall  </span> on
+  <span class="g">Updates   </span> up to date
+
+alberto@betoos:~$ </pre>
+      </div>
+
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto setup</span></div>
+<pre>  <span class="w">Welcome to BetoOS 1.0.0-beta.1</span>
+  This short setup takes about a minute.
+  Press Enter to keep the current value.
+
+<span class="w">[1/3] Time zone</span>
+  Current: <span class="g">UTC</span> — local time 18:02
+  <span class="d">Examples: America/Mexico_City, UTC</span>
+  Time zone: America/Mexico_City
+  <span class="g">✓</span> Time zone set.
+
+<span class="w">[2/3] Network</span>
+  Your server gets its IP address
+  automatically (DHCP). To keep it fixed,
+  create a <span class="w">DHCP reservation</span> in your router:
+
+  <span class="g">Interface </span> enp1s0
+  <span class="g">IP        </span> 192.168.0.140
+  <span class="g">MAC       </span> 52:54:00:12:34:56
+
+<span class="w">[3/3] Firewall</span>
+  Turn on the firewall now?
+  SSH (port 22) stays open. [y/N] y
+  <span class="g">✓</span> Firewall on. Only SSH (port 22)
+    is allowed in.
+
+<span class="g">  All set!</span> Run <span class="w">beto status</span> any time.</pre>
+      </div>
+
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>beto help</span></div>
+<pre><span class="w">beto</span> — the BetoOS command line tool
+
+Usage: beto &lt;command&gt;
+
+Commands:
+  <span class="g">status</span>     Show the banner and a
+             summary of this server
+  <span class="g">setup</span>      First-time setup: time zone,
+             network, firewall (needs sudo)
+  <span class="g">help</span>       Show this help
+  <span class="g">--version</span>  Show the beto and BetoOS
+             versions
+
+Everyday Linux commands:
+  Update the system
+    <span class="d">sudo apt update &amp;&amp; sudo apt full-upgrade</span>
+  System version
+    <span class="d">hostnamectl</span>
+  Firewall
+    <span class="d">sudo ufw enable | allow &lt;port&gt; | status</span>
+  SSH settings
+    <span class="d">sudo nano /etc/ssh/sshd_config</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <p class="kicker">// what's inside</p>
+    <h2>Everything installed, and why</h2>
+    <p class="sub">The whole system is about 300 packages. These are the ones BetoOS chose on purpose; the rest are their dependencies. The full list is published with every release.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Boot &amp; hardware</h3>
+        <ul>
+          <li>Linux 6.12 (Debian 13 kernel)</li>
+          <li>Signed shim + GRUB for Secure Boot</li>
+          <li>Intel microcode, Realtek network firmware</li>
+          <li>systemd, LVM</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Remote access &amp; safety</h3>
+        <ul>
+          <li>OpenSSH server</li>
+          <li>sudo</li>
+          <li>ufw firewall (SSH always allowed)</li>
+          <li>Automatic Debian security updates</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Everyday tools</h3>
+        <ul>
+          <li>nano, vim-tiny, less, man</li>
+          <li>htop, tmux, git</li>
+          <li>curl, wget, dig, lsof</li>
+          <li>smartctl, lspci, lsusb</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:16px">
+      <div class="card">
+        <h3>Disk layout (automatic)</h3>
+        <ul>
+          <li><code>EFI</code> 512 MB</li>
+          <li><code>/boot</code> 1 GB</li>
+          <li>LVM volume group <code>betoos-vg</code>: 4 GB swap, the rest for <code>/</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Updates</h3>
+        <ul>
+          <li>Debian security fixes install by themselves every day (no automatic reboots)</li>
+          <li>Everything else, including BetoOS itself: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></li>
+          <li>BetoOS packages are signed and served from <a href="https://amatac96.github.io/betoos-apt/">its own APT repository</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="for">
+  <div class="wrap">
+    <p class="kicker">// what it's for</p>
+    <h2>Made for a homelab</h2>
+    <p class="sub">Use it as a clean starting point for a machine that lives in a closet and you reach over SSH.</p>
+    <div class="grid">
+      <div class="card"><h3>Databases</h3><p>BetoOS is the base for a PostgreSQL server. Support for <a href="https://amatac96.github.io/AzulDBweb/">AzulDB</a> is planned for BetoOS 1.1.</p></div>
+      <div class="card"><h3>Self-hosting</h3><p>File shares, backups, small web apps, home automation: install only what you need on top of a known-clean base.</p></div>
+      <div class="card"><h3>Learning</h3><p>A real Debian server without the clutter, good for learning Linux administration on an old PC.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <p class="kicker">// differences</p>
+    <h2>BetoOS vs. a plain Debian or Ubuntu Server install</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr>
+      <tr><td>Installer questions</td><td>Hostname, user, password</td><td>Many (mirror, tasks, partitions…)</td><td>Several (network, storage, snaps…)</td></tr>
+      <tr><td>Disk layout</td><td>Decided for you (LVM)</td><td>You choose</td><td>You choose</td></tr>
+      <tr><td>SSH on first boot</td><td class="yes">Yes</td><td>If you tick it</td><td>If you tick it</td></tr>
+      <tr><td>Firewall</td><td class="yes">ufw installed, one question to turn it on</td><td class="no">Not installed</td><td>ufw installed, off</td></tr>
+      <tr><td>Automatic security updates</td><td class="yes">On, Debian security only</td><td class="no">Off</td><td class="yes">On</td></tr>
+      <tr><td>Server summary at login</td><td class="yes">Yes (<code>beto status</code>)</td><td class="no">No</td><td>Yes (motd)</td></tr>
+      <tr><td>Snap / cloud-init</td><td class="no">No</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>Hardware support</td><td>Tested on one PC + VMs</td><td class="yes">Very wide</td><td class="yes">Very wide</td></tr>
+      <tr><td>Maturity</td><td class="a">Beta, one maintainer</td><td class="yes">Stable</td><td class="yes">Stable, LTS</td></tr>
+    </table>
+    </div>
+    <p class="caption" style="margin-top:12px">If you need wide hardware support or a guarantee, use Debian or Ubuntu. BetoOS is for people who like Debian and want it ready to go.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <p class="kicker">// download</p>
+    <h2>Download BetoOS 1.0.0-beta.1</h2>
+    <div class="download">
+      <div class="warn">
+        <strong>⚠ This is Beta 1.</strong> Everything planned for version 1.0 is done and it has been installed on real hardware, but it is still being tested. <strong>Installing erases the whole disk</strong>, with no extra confirmation step. Try it in a virtual machine or a computer with nothing important on it.
+      </div>
+      <div class="actions" style="justify-content:flex-start">
+        <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.0.0-beta.1/betoos-1.0.0-beta.1-amd64.hybrid.iso">↓ betoos-1.0.0-beta.1-amd64.hybrid.iso</a>
+        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/tag/v1.0.0-beta.1">Release notes</a>
+        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.0.0-beta.1/betoos-1.0.0-beta.1-amd64.packages.txt">Package list</a>
+      </div>
+      <div class="hash mono">
+        <span class="d">SHA-256</span>
+        <code id="sha">b5a7f0a4ee079215a60ab10f07927a12430c9a7e53bd8aa863007ca5effca3a8</code>
+        <button class="copy" type="button" data-copy="sha">copy</button>
+      </div>
+      <p class="d" style="margin-top:14px;font-size:.9rem">1.0 GB · amd64 · Debian 13.x base · Kernel 6.12</p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="kicker">// install</p>
+    <h2>Requirements &amp; install</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>You need</h3>
+        <ul>
+          <li>A 64-bit Intel or AMD PC that boots in UEFI mode</li>
+          <li>2 GB RAM or more (8 GB recommended)</li>
+          <li>A 20 GB disk or larger (it will be erased)</li>
+          <li>Wired Ethernet with internet during install</li>
+          <li>A USB stick of 2 GB or more</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Tested on</h3>
+        <ul>
+          <li>Dell OptiPlex 3060 (i3 8th gen, 8 GB, SATA SSD)</li>
+          <li>QEMU/KVM with UEFI and Secure Boot on</li>
+          <li>VirtualBox 7.2 (enable EFI in the VM settings)</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="steps" style="margin-top:22px">
+      <li>Download the ISO and check its SHA-256.</li>
+      <li>Write it to a USB stick. With <a href="https://rufus.ie/">Rufus</a> on Windows, choose <b>DD image mode</b> when asked. On Linux: <code>sudo dd if=betoos-…iso of=/dev/sdX bs=4M status=progress</code>.</li>
+      <li>In the BIOS/UEFI setup, set the SATA mode to <b>AHCI</b>. Secure Boot can stay on.</li>
+      <li>Boot from the USB (on Dell, press <b>F12</b>) and choose <b>Install BetoOS</b>.</li>
+      <li>Answer hostname, user and password. The rest takes about 5–10 minutes.</li>
+      <li>Remove the USB, log in, and run <code>sudo beto setup</code>.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="license">
+  <div class="wrap">
+    <p class="kicker">// license</p>
+    <h2>License &amp; source code</h2>
+    <p>BetoOS's own work (the <code>beto</code> tool, the <code>betoos-base</code> package and the build configuration) is released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0</a>. You can use, study, share and change it.</p>
+    <p>The ISO also contains many Debian packages, each under its own free software license (GPL, LGPL, MIT, BSD and others). Their licenses are in <code>/usr/share/doc/*/copyright</code> on any installed system.</p>
+    <p><b>Source code.</b> Sources for every Debian package in this release are available from <a href="https://sources.debian.org/">sources.debian.org</a> and <a href="https://snapshot.debian.org/">snapshot.debian.org</a>, using the exact versions in the <a href="https://github.com/amatac96/BetoOSweb/releases/download/v1.0.0-beta.1/betoos-1.0.0-beta.1-amd64.packages.txt">package list</a>. For at least three years after this release, you can also ask for a copy of the complete corresponding source by <a href="https://github.com/amatac96/BetoOSweb/issues">opening an issue</a>.</p>
+    <p class="d">Provided “as is”, without warranty of any kind. See the license for details.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>BetoOS is made by <a href="https://amatac96.github.io/">Alberto</a>. Questions and bug reports: <a href="https://github.com/amatac96/BetoOSweb/issues">GitHub issues</a>.</p>
+    <p>BetoOS is built on Debian but is not affiliated with or endorsed by the Debian Project. Debian is a registered trademark of Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.copy).textContent.trim();
+      navigator.clipboard.writeText(t).then(function () {
+        b.textContent = 'copied';
+        setTimeout(function () { b.textContent = 'copy'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
