@@ -1,4 +1,4 @@
-// BetoOS web — English / Spanish switch.
+// BetoOS web: English / Spanish switch.
 // The English text lives in index.html; this file holds the Spanish version.
 // The terminal screens stay in English because BetoOS itself is in English.
 (function () {
@@ -8,7 +8,7 @@
     "nav.use": "Usar beto", "nav.install": "Instalar", "nav.license": "Licencia", "nav.download": "Descargar",
 
     "hero.h1": "Debian completo. Ligero. Hecho para homelabs.",
-    "hero.lead": "BetoOS es un servidor Linux solo de consola, construido sobre Debian 13 “Trixie”. Se instala en unos minutos, arranca con SSH y firewall listos, y deja el resto de la máquina para lo que de verdad quieres correr.",
+    "hero.lead": "BetoOS es un servidor Linux de consola, construido sobre Debian 13 “Trixie”. Se instala en unos minutos, arranca con SSH encendido, enciende su firewall con una sola pregunta en <code>beto setup</code> y deja el resto de la máquina para lo que de verdad quieres correr.",
     "hero.dl": "↓ Descargar la beta 1.1 (ISO, 1.0 GB)",
     "hero.new": "<span class=\"tag\">NUEVO EN 1.1</span> Respaldos que no pueden llenar tu disco, avisos a tu celular, <code>beto hardware</code> y <code>beto ports</code>. <a href=\"#use\">Mira cómo usarlos →</a>",
     "hero.see": "Ver cómo se ve",
@@ -26,8 +26,8 @@
     "look.k": "// cómo se ve",
     "look.h": "Pantallas",
     "look.sub": "BetoOS no tiene gráficos, así que estas son sus pantallas reales en texto. El banner es verde en la consola. Las pantallas están en inglés porque el sistema está en inglés.",
-    "look.t1": "tty1 — pantalla de inicio de sesión",
-    "look.t2": "alberto@betoos: ~ — beto status (aparece cada vez que entras)",
+    "look.t1": "tty1: pantalla de inicio de sesión",
+    "look.t2": "beto status (aparece cada vez que entras)",
 
     "use.k": "// usar beto",
     "use.h": "Cómo usar beto",
@@ -176,7 +176,7 @@
     "inst.s4h": "4. Instala",
     "inst.s4": "<li>Arranca desde la USB (en Dell, presiona <b>F12</b> al encender y elige la USB en la sección UEFI).</li>" +
       "<li>En el menú de BetoOS elige <b>Install BetoOS</b>.</li>" +
-      "<li>Elige tu teclado, el nombre del equipo, tu nombre, usuario y contraseña, y el disco. Lo demás tarda unos 5–10 minutos.</li>" +
+      "<li>Elige tu teclado, el nombre del equipo, tu nombre, usuario y contraseña, y el disco. Lo demás tarda unos 5 a 10 minutos.</li>" +
       "<li>Cuando termine, quita la USB. La computadora reinicia ya en BetoOS.</li>" +
       "<li>Entra con tu usuario y corre <code>sudo beto setup</code> para poner la zona horaria, ver tu IP, encender el firewall y, si quieres, los avisos al celular y los respaldos. Mira <a href=\"#use\">Cómo usar beto</a>.</li>",
 
@@ -193,8 +193,8 @@
 
   var META = {
     en: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
-    es: { title: "BetoOS — un sistema de servidor limpio, solo consola, sobre Debian 13",
-          desc: "BetoOS es un sistema Linux de servidor, limpio y solo de consola, construido sobre Debian 13 Trixie para un homelab. Ya en beta pública: 1.1.0-beta.1." }
+    es: { title: "BetoOS: Debian completo, ligero, hecho para homelabs",
+          desc: "BetoOS es un servidor Linux de consola, construido sobre Debian 13 Trixie para homelabs. Debian completo y ligero. Ya en beta pública: 1.1.0-beta.1." }
   };
 
   var nodes = document.querySelectorAll("[data-i18n]");

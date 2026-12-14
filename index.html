@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BetoOS — a clean, console-only server OS built on Debian 13</title>
-  <meta name="description" content="BetoOS is a clean, console-only Linux server OS built on Debian 13 Trixie, made for a homelab. Now in public beta: 1.1.0-beta.1.">
+  <title>BetoOS: full Debian, light footprint, built for homelabs</title>
+  <meta name="description" content="BetoOS is a Linux server for the console, built on Debian 13 Trixie for homelabs. Full Debian, light footprint. Now in public beta: 1.1.0-beta.1.">
   <meta property="og:title" content="BetoOS 1.1.0-beta.1">
-  <meta property="og:description" content="A clean, console-only server OS built on Debian 13. Public beta.">
+  <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs. Public beta.">
   <meta name="theme-color" content="#0d1117">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
     <img class="banner" src="banner.svg" alt="BetoOS" width="553" height="123">
     <div><span class="badge">BETA · 1.1.0-beta.1</span></div>
     <h1 data-i18n="hero.h1">Full Debian. Light footprint. Built for homelabs.</h1>
-    <p class="lead" data-i18n="hero.lead">BetoOS is a console-only Linux server built on Debian 13 “Trixie”. It installs in a few minutes, starts with SSH and a firewall ready, and leaves the rest of the machine for what you actually want to run.</p>
+    <p class="lead" data-i18n="hero.lead">BetoOS is a Linux server for the console, built on Debian 13 “Trixie”. It installs in a few minutes, starts with SSH on, turns on its firewall with a single question in <code>beto setup</code>, and leaves the rest of the machine for what you actually want to run.</p>
     <p class="new" data-i18n="hero.new"><span class="tag">NEW IN 1.1</span> Backups that can't fill your disk, alerts on your phone, <code>beto hardware</code> and <code>beto ports</code>. <a href="#use">See how to use them →</a></p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.hybrid.iso" data-i18n="hero.dl">↓ Download 1.1 Beta (ISO, 1.0 GB)</a>
@@ -85,7 +85,7 @@
 
     <div class="shots">
       <div class="term wide">
-        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-i18n="look.t1">tty1 — login screen</span></div>
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-i18n="look.t1">tty1: login screen</span></div>
 <pre class="art"><span class="g">██████╗ ███████╗████████╗ ██████╗      ██████╗ ███████╗
 ██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗    ██╔═══██╗██╔════╝
 ██████╔╝█████╗     ██║   ██║   ██║    ██║   ██║███████╗
@@ -100,7 +100,7 @@ betoos login: _</pre>
       </div>
 
       <div class="term wide">
-        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-i18n="look.t2">alberto@betoos: ~ — beto status (shown after every login)</span></div>
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-i18n="look.t2">beto status (shown after every login)</span></div>
 <pre class="art"><span class="g">██████╗ ███████╗████████╗ ██████╗      ██████╗ ███████╗
 ██╔══██╗██╔════╝╚══██╔══╝██╔═══██╗    ██╔═══██╗██╔════╝
 ██████╔╝█████╗     ██║   ██║   ██║    ██║   ██║███████╗
@@ -539,7 +539,7 @@ sudo tailscale up</pre>
     <ol class="steps" data-i18n="inst.s4">
       <li>Boot from the USB stick (on Dell, press <b>F12</b> when it turns on and pick the USB under UEFI).</li>
       <li>In the BetoOS menu choose <b>Install BetoOS</b>.</li>
-      <li>Choose your keyboard, the computer's name, your name, user and password, and the disk. The rest takes about 5–10 minutes.</li>
+      <li>Choose your keyboard, the computer's name, your name, user and password, and the disk. The rest takes about 5 to 10 minutes.</li>
       <li>When it finishes, remove the USB stick. The computer restarts into BetoOS.</li>
       <li>Log in with your user and run <code>sudo beto setup</code> to set the time zone, see your IP, turn on the firewall and, if you want, phone alerts and backups. See <a href="#use">How to use beto</a>.</li>
     </ol>
