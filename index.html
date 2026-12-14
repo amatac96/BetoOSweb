@@ -65,7 +65,7 @@
       </div>
       <div class="card">
         <h3>Installs itself</h3>
-        <p>The installer asks for a hostname, a user and a password. Disk layout, packages and repositories are decided for you.</p>
+        <p>The installer asks only for your keyboard, a hostname, a user, a password and which disk to use. Disk layout, packages and repositories are decided for you.</p>
       </div>
       <div class="card">
         <h3>Debian underneath</h3>
@@ -256,7 +256,7 @@ Everyday Linux commands:
     <div class="table-wrap">
     <table>
       <tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr>
-      <tr><td>Installer questions</td><td>Hostname, user, password</td><td>Many (mirror, tasks, partitions…)</td><td>Several (network, storage, snaps…)</td></tr>
+      <tr><td>Installer questions</td><td>Keyboard, hostname, user, password, disk</td><td>Many (mirror, tasks, partitions…)</td><td>Several (network, storage, snaps…)</td></tr>
       <tr><td>Disk layout</td><td>Decided for you (LVM)</td><td>You choose</td><td>You choose</td></tr>
       <tr><td>SSH on first boot</td><td class="yes">Yes</td><td>If you tick it</td><td>If you tick it</td></tr>
       <tr><td>Firewall</td><td class="yes">ufw installed, one question to turn it on</td><td class="no">Not installed</td><td>ufw installed, off</td></tr>
@@ -323,7 +323,7 @@ Everyday Linux commands:
       <li>Write it to a USB stick. With <a href="https://rufus.ie/">Rufus</a> on Windows, choose <b>DD image mode</b> when asked. On Linux: <code>sudo dd if=betoos-…iso of=/dev/sdX bs=4M status=progress</code>.</li>
       <li>In the BIOS/UEFI setup, set the SATA mode to <b>AHCI</b>. Secure Boot can stay on.</li>
       <li>Boot from the USB (on Dell, press <b>F12</b>) and choose <b>Install BetoOS</b>.</li>
-      <li>Answer hostname, user and password. The rest takes about 5–10 minutes.</li>
+      <li>Choose your keyboard, hostname, user, password and disk. The rest takes about 5–10 minutes.</li>
       <li>Remove the USB, log in, and run <code>sudo beto setup</code>.</li>
     </ol>
   </div>
