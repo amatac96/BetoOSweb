@@ -165,3 +165,21 @@ footer p { margin-bottom: 8px; }
 
 .term pre.art > .g:first-child { display: block; line-height: 1; margin-bottom: -1.45em; }
 .banner { display: block; margin: 0 auto; width: min(560px, 92%); height: auto; filter: drop-shadow(0 0 18px rgba(63,185,80,.25)); }
+
+/* Language switch (always visible, also on phones) */
+.lang { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.lang button {
+  font: 700 .8rem "JetBrains Mono", ui-monospace, Consolas, monospace;
+  background: transparent; color: var(--dim); border: 0; padding: 6px 10px; cursor: pointer;
+}
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button[aria-pressed="true"] { background: var(--green); color: #0d1117; }
+.lang button:hover:not([aria-pressed="true"]) { color: var(--text); }
+
+/* Install steps */
+.step-title { margin: 30px 0 10px; font-size: 1.15rem; }
+ul.plain { list-style: none; }
+ul.plain li { padding-left: 18px; position: relative; margin: 6px 0; }
+ul.plain li::before { content: "›"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
+#install code { word-break: break-all; }
+@media (max-width: 860px) { .topbar-inner { justify-content: space-between; } }
