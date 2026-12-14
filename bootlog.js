@@ -52,16 +52,19 @@
     return "[" + "            ".slice(0, 12 - s.length) + s + "]";
   }
 
-  var html = [], t = 0, k = 0, u = 0;
-  for (var i = 0; i < 70; i++) {
-    if (i % 3 === 2 || k >= kernel.length * 2) {
-      html.push('<span class="ok">[  OK  ]</span> ' + esc(units[u++ % units.length]));
-    } else {
-      t += Math.random() * 0.35;
-      html.push('<span class="ts">' + stamp(t) + "</span> " + esc(kernel[k++ % kernel.length]));
+  function block(offset) {
+    var html = [], t = 0, k = offset, u = offset;
+    for (var i = 0; i < 70; i++) {
+      if (i % 3 === 2) {
+        html.push('<span class="ok">[  OK  ]</span> ' + esc(units[u++ % units.length]));
+      } else {
+        t += Math.random() * 0.35;
+        html.push('<span class="ts">' + stamp(t) + "</span> " + esc(kernel[k++ % kernel.length]));
+      }
     }
+    var b = html.join("\n");
+    return "<pre>" + b + "\n" + b + "</pre>";   // two copies: the scroll loops without a jump
   }
-  var block = html.join("\n");
-  // Two copies, so the scroll can loop without a jump
-  box.innerHTML = "<pre>" + block + "\n" + block + "</pre>";
+  // Two columns (left and right), each starting at a different line
+  box.innerHTML = block(0) + block(7);
 })();

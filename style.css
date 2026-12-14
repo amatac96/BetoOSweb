@@ -54,7 +54,7 @@ code { background: var(--panel-2); border: 1px solid var(--line); border-radius:
 
 /* Beta strip */
 .beta-strip {
-  background: rgba(227,179,65,.1); border-bottom: 1px solid rgba(227,179,65,.35);
+  background: #1f1c12; border-bottom: 1px solid rgba(227,179,65,.35);
   color: var(--amber); font-size: .9rem; text-align: center; padding: 8px 20px;
 }
 
@@ -184,15 +184,16 @@ ul.plain li::before { content: "›"; position: absolute; left: 2px; color: var(
 #install code { word-break: break-all; }
 @media (max-width: 860px) { .topbar-inner { justify-content: space-between; } }
 
-/* Hero background: faint scrolling boot log */
-.hero { position: relative; overflow: hidden; }
-.hero > .wrap { position: relative; z-index: 1; }
+/* Background for the whole page: faint, slowly scrolling boot log.
+   Fixed behind everything; stronger at the sides, almost gone behind the text column. */
 .bootlog {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none;
-  opacity: .24; text-align: left;
-  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 50%, #000 90%);
-          mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 50%, #000 90%);
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; user-select: none;
+  overflow: hidden; opacity: .2; text-align: left;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 22%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.55) 78%, #000 100%);
+          mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.55) 22%, rgba(0,0,0,.18) 40%, rgba(0,0,0,.18) 60%, rgba(0,0,0,.55) 78%, #000 100%);
 }
+.beta-strip, .topbar, main, footer { position: relative; z-index: 1; }
+.topbar { z-index: 50; }
 .bootlog pre {
   font: 12px/1.7 Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", monospace;
   color: #9fb3a4; white-space: pre; padding: 0 24px;
@@ -200,6 +201,7 @@ ul.plain li::before { content: "›"; position: absolute; left: 2px; color: var(
 }
 .bootlog .ok { color: var(--green); font-weight: 700; }
 .bootlog .ts { color: #6e7f73; }
+.bootlog pre + pre { position: absolute; top: 0; left: 56%; animation-duration: 120s; }
 @keyframes bootscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .bootlog pre { animation: none; } }
-@media (max-width: 560px) { .bootlog { opacity: .14; } .bootlog pre { font-size: 10px; } }
+@media (max-width: 560px) { .bootlog { opacity: .12; } .bootlog pre { font-size: 10px; } .bootlog pre + pre { display: none; } }
