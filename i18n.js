@@ -5,7 +5,7 @@
   var ES = {
     // Shared
     "strip": "BetoOS está en <strong>beta pública</strong> (1.1.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
-    "nav.home": "Inicio", "nav.guide": "Comandos", "nav.install": "Instalar", "nav.download": "Descargar",
+    "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "foot.1": "BetoOS es desarrollado por <a href=\"https://amatac96.github.io/\">amatac96 (Alberto)</a>. Preguntas y reportes de errores: <a href=\"https://github.com/amatac96/BetoOSweb/issues\">GitHub issues</a> o Discord: <b>@amatac96</b>.",
     "foot.2": "BetoOS está basado en Debian, pero no está afiliado ni respaldado por el Proyecto Debian. Debian es una marca registrada de Software in the Public Interest, Inc.",
 
