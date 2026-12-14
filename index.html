@@ -4,32 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BetoOS: full Debian, light footprint, built for homelabs</title>
-  <meta name="description" content="BetoOS is a Linux server for the console, built on Debian 13 Trixie for homelabs. Full Debian, light footprint. Now in public beta: 1.1.0-beta.1.">
+  <meta name="description" content="BetoOS is a server operating system for the console, built on Debian 13 Trixie for homelabs. Now in public beta: 1.1.0-beta.1.">
+  <meta name="es-title" content="BetoOS: Debian completo, ligero, hecho para homelabs">
+  <meta name="es-description" content="BetoOS es un sistema operativo de servidor para la consola, basado en Debian 13 Trixie y pensado para homelabs. En beta pública: 1.1.0-beta.1.">
   <meta property="og:title" content="BetoOS 1.1.0-beta.1">
-  <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs. Public beta.">
+  <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs.">
   <meta name="theme-color" content="#0d1117">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="bootlog" aria-hidden="true"></div>
 
-<div class="beta-strip" data-i18n="strip">⚠ BetoOS is in <strong>beta</strong> (1.1.0-beta.1). Try it on a spare machine or a VM, not on anything you can't afford to wipe.</div>
+<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.1.0-beta.1). Test it on a spare computer or in a virtual machine before relying on it.</div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top"><span class="g">beto@os</span>:<span class="b">~</span>$</a>
+    <a class="brand" href="index.html"><span class="g">beto@os</span>:<span class="b">~</span>$</a>
     <nav class="nav">
-      <a href="#what" data-i18n="nav.what">What</a>
-      <a href="#look" data-i18n="nav.look">Screens</a>
-      <a href="#use" data-i18n="nav.use">Using beto</a>
-      <a href="#inside" data-i18n="nav.inside">Inside</a>
-      <a href="#compare" data-i18n="nav.compare">Differences</a>
-      <a href="#install" data-i18n="nav.install">Install</a>
-      <a href="#license" data-i18n="nav.license">License</a>
-      <a class="cta" href="#download" data-i18n="nav.download">Download</a>
+      <a href="index.html" aria-current="page" data-i18n="nav.home">Overview</a>
+      <a href="guide.html" data-i18n="nav.guide">Guide</a>
+      <a href="install.html" data-i18n="nav.install">Install</a>
+      <a class="cta" href="download.html" data-i18n="nav.download">Download</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
@@ -45,33 +43,32 @@
     <img class="banner" src="banner.svg" alt="BetoOS" width="553" height="123">
     <div><span class="badge">BETA · 1.1.0-beta.1</span></div>
     <h1 data-i18n="hero.h1">Full Debian. Light footprint. Built for homelabs.</h1>
-    <p class="lead" data-i18n="hero.lead">BetoOS is a Linux server for the console, built on Debian 13 “Trixie”. It installs in a few minutes, starts with SSH on, turns on its firewall with a single question in <code>beto setup</code>, and leaves the rest of the machine for what you actually want to run.</p>
-    <p class="new" data-i18n="hero.new"><span class="tag">NEW IN 1.1</span> Backups that can't fill your disk, alerts on your phone, <code>beto hardware</code> and <code>beto ports</code>. <a href="#use">See how to use them →</a></p>
+    <p class="lead" data-i18n="hero.lead">BetoOS is a server operating system for the console, built on Debian 13 “Trixie”. It installs in a few minutes, starts with SSH enabled, turns on its firewall with a single question in <code>beto setup</code>, and leaves the machine's resources for the services you run.</p>
     <div class="actions">
-      <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.hybrid.iso" data-i18n="hero.dl">↓ Download 1.1 Beta (ISO, 1.0 GB)</a>
+      <a class="btn primary" href="download.html" data-i18n="hero.dl">Download</a>
       <a class="btn" href="#look" data-i18n="hero.see">See it running</a>
     </div>
-    <p class="small">64-bit (amd64) · UEFI · Secure Boot · GPL-3.0</p>
+    <p class="small">amd64 · UEFI · Secure Boot · GPL 3.0</p>
   </div>
 </section>
 
 <section id="what">
   <div class="wrap">
-    <p class="kicker" data-i18n="what.k">// what it is</p>
-    <h2 data-i18n="what.h">A small, honest base for a home server</h2>
-    <p class="sub" data-i18n="what.sub">BetoOS started as the operating system for one homelab box: a Dell OptiPlex with an i3, 8 GB of RAM and a 128 GB SSD. The idea is simple: take Debian, remove the guesswork, and ship only what a headless server needs on day one.</p>
+    <p class="kicker" data-i18n="what.k">// overview</p>
+    <h2 data-i18n="what.h">A focused base for a home server</h2>
+    <p class="sub" data-i18n="what.sub">BetoOS was created as the operating system for a single homelab machine: a Dell OptiPlex with an Intel Core i3, 8 GB of RAM and a 128 GB SSD. It takes Debian, makes the decisions a headless server needs on its first day, and ships nothing beyond that.</p>
     <div class="grid">
       <div class="card">
         <h3 data-i18n="what.c1h">Console only</h3>
-        <p data-i18n="what.c1">No desktop, no snap, no extra services running in the background. You get a login prompt, SSH and a tidy summary of your server.</p>
+        <p data-i18n="what.c1">No desktop environment, no Snap and no background services beyond what a server requires. The system provides a login prompt, SSH access and a summary of the server's state.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="what.c2h">Installs itself</h3>
-        <p data-i18n="what.c2">The installer asks only for your keyboard, a hostname, a user, a password and which disk to use. Disk layout, packages and repositories are decided for you.</p>
+        <h3 data-i18n="what.c2h">Guided installation</h3>
+        <p data-i18n="what.c2">The installer asks for the keyboard layout, the hostname, a user account and the target disk. Partitioning, packages and repositories are already configured.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="what.c3h">Debian underneath</h3>
-        <p data-i18n="what.c3">Every package comes from Debian 13. Security updates arrive automatically from Debian; BetoOS updates come from its own signed repository.</p>
+        <h3 data-i18n="what.c3h">Debian foundation</h3>
+        <p data-i18n="what.c3">Every package comes from Debian 13. Security updates are installed automatically from Debian, and BetoOS updates are delivered through its own signed repository.</p>
       </div>
     </div>
   </div>
@@ -79,9 +76,8 @@
 
 <section id="look">
   <div class="wrap">
-    <p class="kicker" data-i18n="look.k">// what it looks like</p>
+    <p class="kicker" data-i18n="look.k">// screens</p>
     <h2 data-i18n="look.h">Screens</h2>
-    <p class="sub" data-i18n="look.sub">BetoOS has no graphics, so these are the real screens as text. The banner is green on the console.</p>
 
     <div class="shots">
       <div class="term wide">
@@ -159,9 +155,7 @@ alberto@betoos:~$ </pre>
 
 <span class="w">[5/5] Backups</span> <span class="d">(optional)</span>
   Make automatic backups to a USB
-  or external disk? [y/N]
-
-<span class="g">  All set!</span> Run <span class="w">beto status</span> any time.</pre>
+  or external disk? [y/N]</pre>
       </div>
 
       <div class="term">
@@ -193,210 +187,40 @@ Everyday Linux commands:
   System version
     <span class="d">hostnamectl</span>
   Firewall
-    <span class="d">sudo ufw enable | allow &lt;port&gt; | status</span>
-  SSH settings
-    <span class="d">sudo nano /etc/ssh/sshd_config</span></pre>
+    <span class="d">sudo ufw enable | allow &lt;port&gt; | status</span></pre>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="use">
-  <div class="wrap">
-    <p class="kicker" data-i18n="use.k">// using beto</p>
-    <h2 data-i18n="use.h">How to use beto</h2>
-    <p class="sub" data-i18n="use.sub"><code>beto</code> is the BetoOS command. It only does what Linux doesn't already do in one step; for everything else you use the normal Linux commands. Run <code>beto help</code> to see them all.</p>
-
-    <nav class="use-index">
-      <a href="#use-status">status</a><a href="#use-setup">setup</a><a href="#use-hardware">hardware</a><a href="#use-ports">ports</a><a href="#use-notify">notify</a><a href="#use-backup">backup</a><a href="#use-update" data-i18n="use.idx.upd">updates</a><a href="#use-tailscale">Tailscale</a>
-    </nav>
-
-    <div class="use" id="use-status">
-      <div>
-        <h3 data-i18n="use.st.h">See your server: <code>beto status</code></h3>
-        <p data-i18n="use.st">It appears every time you log in: IP, Tailscale (if you installed it), temperature, memory, disk, the disk's health (SMART), the last backup, the firewall and pending updates. If an update needs a reboot, it tells you.</p>
-<pre class="cmd" data-i18n="use.st.cmd"><span class="d">$</span> beto status
-<span class="d">$</span> sudo beto status    <span class="d"># also re-checks the disk's health now</span></pre>
-      </div>
-      <div>
-        <h3 data-i18n="use.su.h">First steps: <code>sudo beto setup</code></h3>
-        <p data-i18n="use.su">Run it once after installing (you can repeat it any time). It sets the time zone, shows the IP and MAC to reserve in your router, offers to turn on the firewall and, if you want, sets up phone alerts and backups. <b>Both stay off if you just press Enter.</b></p>
-<pre class="cmd"><span class="d">$</span> sudo beto setup</pre>
-      </div>
-    </div>
-
-    <div class="use" id="use-hardware">
-      <div>
-        <h3 data-i18n="use.hw.h">What the machine has: <code>beto hardware</code></h3>
-        <p data-i18n="use.hw">One screen with the model and serial number (the service tag on Dell), BIOS, Secure Boot, the CPU and its temperature, every memory slot (used or empty), every disk with its health, the network cards with their speed, and the graphics. Handy before buying more RAM or a bigger disk.</p>
-<pre class="cmd" data-i18n="use.hw.cmd"><span class="d">$</span> beto hardware
-<span class="d">$</span> sudo beto hardware  <span class="d"># + serial, memory slots, disk health</span></pre>
-      </div>
-      <div class="term">
-        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto hardware</span></div>
-<pre>  <span class="w">Machine</span>
-  <span class="g">Model      </span> Dell Inc. OptiPlex 3060
-  <span class="g">Serial     </span> 1A2B3C4  <span class="d">(Dell: service tag)</span>
-  <span class="g">Boot       </span> UEFI, Secure Boot on
-
-  <span class="w">Processor and memory</span>
-  <span class="g">CPU        </span> Intel Core i3-8100T @ 3.10GHz
-              4 cores / 4 threads — CPU 37 °C
-  <span class="g">Memory     </span> 7.6 GB usable
-              DIMM1: 8 GB DDR4 2667 MT/s
-              DIMM2: <span class="d">empty</span>
-
-  <span class="w">Storage</span>
-  <span class="g">Disks      </span> sda  119.2G  SSD  <span class="d">(system)</span>
-              — health <span class="g">PASSED</span>
-
-  <span class="w">Network and graphics</span>
-  <span class="g">Network    </span> enp1s0  <span class="g">connected</span> 1000 Mb/s
-              Intel I219-V  <span class="d">(driver e1000e)</span></pre>
-      </div>
-    </div>
-
-    <div class="use stack" id="use-ports">
-      <div>
-        <h3 data-i18n="use.po.h">What is open: <code>beto ports</code></h3>
-        <p data-i18n="use.po">Which programs are listening on the network and who can reach them. <b>LISTENS ON</b> says if a program answers only on this server, on your home network, only on Tailscale or on all networks. <b>FROM HOME NETWORK</b> checks it against the firewall rules: open or blocked. “All networks” is not the internet: your router only lets the internet in if you forward a port. Use <code>sudo</code> to see every program's name and the firewall rules.</p>
-      </div>
-      <div class="term">
-        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto ports</span></div>
-<pre><span class="w">  PORT    PROTO PROGRAM          LISTENS ON          FROM HOME NETWORK        FROM TAILSCALE</span>
-  22      tcp   sshd             all networks        <span class="g">open</span>                     <span class="g">yes</span>
-  5432    tcp   postgres         this server only    <span class="d">—                        —</span>
-  41641   udp   tailscaled       all networks        <span class="d">blocked</span>                  <span class="g">yes</span></pre>
-      </div>
-    </div>
-
-    <div class="use stack" id="use-notify">
-      <div>
-        <h3 data-i18n="use.no.h">Alerts on your phone: <code>beto notify</code></h3>
-        <p data-i18n="use.no">BetoOS can tell your phone when something happens, through <a href="https://ntfy.sh/">ntfy</a>: a free, open-source app that needs no account. It is <b>off</b> until you turn it on.</p>
-        <ol class="steps" data-i18n="use.no.steps">
-          <li>Install the <b>ntfy</b> app on your phone (Google Play, F-Droid or App Store).</li>
-          <li>On the server run <code>sudo beto notify setup</code>. It creates a secret topic, like <code>betoos-k3j9x0w2m1p8q7zt</code>.</li>
-          <li>In the app tap <b>+</b> and subscribe to that topic.</li>
-          <li>Press Enter on the server: you get a test notification. Done.</li>
-        </ol>
-        <p data-i18n="use.no.how">It checks every 15 minutes and <b>only tells you when something changes</b>, never the same alert twice. You choose which alerts you get:</p>
-        <div class="table-wrap">
-        <table class="mini" data-i18n="use.no.table">
-          <tr><th>Alert</th><th>When</th><th>At first</th></tr>
-          <tr><td>boot</td><td>The server started (also after a power cut)</td><td class="yes">on</td></tr>
-          <tr><td>disk-health</td><td>The disk is failing (always makes a sound)</td><td class="yes">on</td></tr>
-          <tr><td>temp</td><td>CPU at 80 °C or more</td><td class="yes">on</td></tr>
-          <tr><td>disk-full</td><td>Disk at 90% or more</td><td class="yes">on</td></tr>
-          <tr><td>reboot</td><td>An update needs a reboot</td><td class="yes">on</td></tr>
-          <tr><td>services</td><td>A service stopped with an error</td><td class="yes">on</td></tr>
-          <tr><td>backup</td><td>A backup failed, or its disk is almost full</td><td class="yes">on</td></tr>
-          <tr><td>updates</td><td>Updates are waiting</td><td class="no">off</td></tr>
-          <tr><td>summary</td><td>A daily summary of the server</td><td class="no">off</td></tr>
-        </table>
-        </div>
-<pre class="cmd" data-i18n="use.no.cmd"><span class="d">$</span> beto notify                          <span class="d"># settings and alerts</span>
-<span class="d">$</span> sudo beto notify on summary          <span class="d"># turn one alert on (or off)</span>
-<span class="d">$</span> sudo beto notify set temp 75         <span class="d"># temperature limit, °C</span>
-<span class="d">$</span> sudo beto notify set disk 85         <span class="d"># disk limit, %</span>
-<span class="d">$</span> sudo beto notify set summary 09:00   <span class="d"># time of the daily summary</span>
-<span class="d">$</span> sudo beto notify set quiet 23:00-07:00   <span class="d"># silent at night</span>
-<span class="d">$</span> sudo beto notify off                 <span class="d"># all off (settings are kept)</span></pre>
-        <h4 data-i18n="use.no.own.h">Your own alerts</h4>
-        <p data-i18n="use.no.own">Any script can send you a message with <code>beto notify send "message" "title"</code>. For example, to know when a web page stops answering, save this script and run it every 10 minutes with <code>crontab -e</code>:</p>
-<pre class="cmd" data-i18n="use.no.script">#!/bin/bash
-<span class="d"># /home/you/check-page.sh</span>
-if ! curl -fs --max-time 10 https://example.com &gt;/dev/null; then
-    beto notify send "My page is not answering" "Page down"
-fi
-
-<span class="d"># crontab -e</span>
-*/10 * * * * /home/you/check-page.sh</pre>
-        <p class="d small-note" data-i18n="use.no.free">ntfy.sh is free for normal use; it only limits how many messages one address can send per day, and BetoOS sends very few. You can also run your own ntfy server: <code>sudo beto notify set server https://…</code>. Keep your topic secret: anyone who knows it can read your alerts.</p>
-      </div>
-    </div>
-
-    <div class="use stack" id="use-backup">
-      <div>
-        <h3 data-i18n="use.bk.h">Backups that can't fill your disk: <code>beto backup</code></h3>
-        <p data-i18n="use.bk">Also <b>off</b> until you set it up. It saves <code>/etc</code>, <code>/home</code>, <code>/root</code>, the BetoOS settings and the list of installed packages into one compressed file, on a USB stick or external disk (ext4, exFAT, FAT32 or NTFS). The disk is mounted only while the backup runs.</p>
-        <ol class="steps" data-i18n="use.bk.steps">
-          <li>Plug in the USB stick or external disk.</li>
-          <li>Run <code>sudo beto backup setup</code> and choose the disk, how many backups to keep, the biggest size allowed and whether it runs every night at 03:00.</li>
-          <li>It makes the first backup right away. Every login, <code>beto status</code> shows the last one.</li>
-        </ol>
-        <p data-i18n="use.bk.how">What keeps the backups from taking all the space:</p>
-        <div class="table-wrap">
-        <table class="mini prot" data-i18n="use.bk.table">
-          <tr><th>Protection</th><th>At first</th></tr>
-          <tr><td>Keeps only the newest backups; older ones are deleted</td><td>3</td></tr>
-          <tr><td>Biggest size for one backup: if it grows past it, it stops and deletes what it wrote</td><td>5 GB</td></tr>
-          <tr><td>Space always left free on the backup disk</td><td>20%</td></tr>
-          <tr><td>Checks the space before writing; if there's no room even after deleting old backups, it deletes nothing and tells you</td><td class="yes">always</td></tr>
-          <tr><td>Never deletes your last good backup</td><td class="yes">always</td></tr>
-          <tr><td>Alert when the backup disk is 85% full</td><td class="yes">always</td></tr>
-        </table>
-        </div>
-<pre class="cmd" data-i18n="use.bk.cmd"><span class="d">$</span> sudo beto backup                     <span class="d"># settings and last backup</span>
-<span class="d">$</span> sudo beto backup run                 <span class="d"># back up now</span>
-<span class="d">$</span> sudo beto backup list                <span class="d"># the newest is number 1</span>
-<span class="d">$</span> sudo beto backup delete 3            <span class="d"># delete one</span>
-<span class="d">$</span> sudo beto backup clean --keep 2      <span class="d"># keep only the newest 2</span>
-<span class="d">$</span> sudo beto backup clean --older 30d   <span class="d"># delete those older than 30 days</span>
-<span class="d">$</span> sudo beto backup restore 1 etc/ssh   <span class="d"># get files back</span>
-<span class="d">$</span> sudo beto backup set keep 5          <span class="d"># also: max 10G, free 15, time 02:30</span>
-<span class="d">$</span> sudo beto backup off                 <span class="d"># no daily backup (keeps your backups)</span></pre>
-        <p data-i18n="use.bk.restore"><b>Restoring never overwrites your system:</b> it extracts into <code>/var/tmp/betoos-restore-…</code> and you copy back only what you need.</p>
-      </div>
-    </div>
-
-    <div class="use" id="use-update">
-      <div>
-        <h3 data-i18n="use.up.h">Keep it up to date</h3>
-        <p data-i18n="use.up">Debian security fixes install by themselves every day. For everything else, including new versions of BetoOS and <code>beto</code>, run the normal update. If <code>beto status</code> says <b>Reboot required</b>, reboot when it suits you.</p>
-<pre class="cmd" data-i18n="use.up.cmd"><span class="d">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade
-<span class="d">$</span> sudo reboot          <span class="d"># only if beto status asks for it</span></pre>
-      </div>
-      <div id="use-tailscale">
-        <h3 data-i18n="use.ts.h">Reach it from anywhere (optional): Tailscale</h3>
-        <p data-i18n="use.ts">Tailscale gives your server an address you can reach from your phone or laptop anywhere, without opening ports in your router. It isn't installed by default. Its one-line installer doesn't recognize BetoOS yet, so use its Debian 13 repository:</p>
-<pre class="cmd">curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg &gt;/dev/null
-curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list
-sudo apt update &amp;&amp; sudo apt install tailscale
-sudo tailscale up</pre>
-        <p class="d small-note" data-i18n="use.ts.note">Then <code>beto status</code> shows its Tailscale address. In the Tailscale admin console, choose <b>Disable key expiry</b> for the server so it never logs out.</p>
-      </div>
-    </div>
+    <p class="more"><a href="guide.html" data-i18n="look.more">Read the guide to every beto command →</a></p>
   </div>
 </section>
 
 <section id="inside">
   <div class="wrap">
-    <p class="kicker" data-i18n="in.k">// what's inside</p>
-    <h2 data-i18n="in.h">Everything installed, and why</h2>
-    <p class="sub" data-i18n="in.sub">The whole system is about 300 packages. These are the ones BetoOS chose on purpose; the rest are their dependencies. The full list is published with every release.</p>
+    <p class="kicker" data-i18n="in.k">// included software</p>
+    <h2 data-i18n="in.h">What is installed</h2>
+    <p class="sub" data-i18n="in.sub">The system consists of about 300 packages. The ones below were selected deliberately; the rest are their dependencies. The complete list is published with each release.</p>
     <div class="grid">
       <div class="card">
-        <h3 data-i18n="in.c1h">Boot &amp; hardware</h3>
+        <h3 data-i18n="in.c1h">Boot and hardware</h3>
         <ul data-i18n="in.c1">
           <li>Linux 6.12 (Debian 13 kernel)</li>
-          <li>Signed shim + GRUB for Secure Boot</li>
+          <li>Signed shim and GRUB for Secure Boot</li>
           <li>Intel microcode, Realtek network firmware</li>
           <li>systemd, LVM</li>
         </ul>
       </div>
       <div class="card">
-        <h3 data-i18n="in.c2h">Remote access &amp; safety</h3>
+        <h3 data-i18n="in.c2h">Remote access and security</h3>
         <ul data-i18n="in.c2">
           <li>OpenSSH server</li>
           <li>sudo</li>
-          <li>ufw firewall (SSH always allowed)</li>
+          <li>ufw firewall, with SSH always allowed</li>
           <li>Automatic Debian security updates</li>
-          <li>Phone alerts and backups, off until you turn them on</li>
+          <li>Phone alerts and backups, disabled until you enable them</li>
         </ul>
       </div>
       <div class="card">
-        <h3 data-i18n="in.c3h">Everyday tools</h3>
+        <h3 data-i18n="in.c3h">Administration tools</h3>
         <ul>
           <li>nano, vim-tiny, less, man</li>
           <li>htop, tmux, git</li>
@@ -408,17 +232,17 @@ sudo tailscale up</pre>
 
     <div class="grid two" style="margin-top:16px">
       <div class="card">
-        <h3 data-i18n="in.c4h">Disk layout (automatic)</h3>
+        <h3 data-i18n="in.c4h">Disk layout</h3>
         <ul data-i18n="in.c4">
           <li><code>EFI</code> 512 MB</li>
           <li><code>/boot</code> 1 GB</li>
-          <li>LVM volume group <code>betoos-vg</code>: 4 GB swap, the rest for <code>/</code></li>
+          <li>LVM volume group <code>betoos-vg</code>: 4 GB of swap and the remaining space for <code>/</code></li>
         </ul>
       </div>
       <div class="card">
         <h3 data-i18n="in.c5h">Updates</h3>
         <ul data-i18n="in.c5">
-          <li>Debian security fixes install by themselves every day (no automatic reboots)</li>
+          <li>Debian security fixes are installed every day, without automatic reboots</li>
           <li>Everything else, including BetoOS itself: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></li>
           <li>BetoOS packages are signed and served from <a href="https://amatac96.github.io/betoos-apt/">its own APT repository</a></li>
         </ul>
@@ -429,130 +253,47 @@ sudo tailscale up</pre>
 
 <section id="for">
   <div class="wrap">
-    <p class="kicker" data-i18n="for.k">// what it's for</p>
-    <h2 data-i18n="for.h">Made for a homelab</h2>
-    <p class="sub" data-i18n="for.sub">Use it as a clean starting point for a machine that lives in a closet and you reach over SSH.</p>
+    <p class="kicker" data-i18n="for.k">// use cases</p>
+    <h2 data-i18n="for.h">Designed for homelabs</h2>
+    <p class="sub" data-i18n="for.sub">A clean starting point for a machine that runs unattended and is managed over SSH.</p>
     <div class="grid">
-      <div class="card"><h3 data-i18n="for.c1h">Databases</h3><p data-i18n="for.c1">BetoOS is the base for a PostgreSQL server. An easy way to install <a href="https://amatac96.github.io/AzulDBweb/">AzulDB</a> is planned for BetoOS 1.2 or 1.3.</p></div>
-      <div class="card"><h3 data-i18n="for.c2h">Self-hosting</h3><p data-i18n="for.c2">File shares, backups, small web apps, home automation: install only what you need on top of a known-clean base.</p></div>
-      <div class="card"><h3 data-i18n="for.c3h">Learning</h3><p data-i18n="for.c3">A real Debian server without the clutter, good for learning Linux administration on an old PC.</p></div>
+      <div class="card"><h3 data-i18n="for.c1h">Databases</h3><p data-i18n="for.c1">BetoOS is intended as a base for PostgreSQL servers. A simple way to install <a href="https://amatac96.github.io/AzulDBweb/">AzulDB</a> is planned for version 1.2 or 1.3.</p></div>
+      <div class="card"><h3 data-i18n="for.c2h">Self hosting</h3><p data-i18n="for.c2">File sharing, backups, small web applications and home automation, installed on top of a known and minimal base.</p></div>
+      <div class="card"><h3 data-i18n="for.c3h">Learning</h3><p data-i18n="for.c3">A standard Debian server without additional layers, suitable for learning Linux administration on older hardware.</p></div>
     </div>
   </div>
 </section>
 
 <section id="compare">
   <div class="wrap">
-    <p class="kicker" data-i18n="cmp.k">// differences</p>
-    <h2 data-i18n="cmp.h">BetoOS vs. a plain Debian or Ubuntu Server install</h2>
+    <p class="kicker" data-i18n="cmp.k">// comparison</p>
+    <h2 data-i18n="cmp.h">Compared with Debian and Ubuntu Server</h2>
     <div class="table-wrap">
     <table data-i18n="cmp.table">
       <tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr>
-      <tr><td>Installer questions</td><td>Keyboard, hostname, user, password, disk</td><td>Many (mirror, tasks, partitions…)</td><td>Several (network, storage, snaps…)</td></tr>
-      <tr><td>Disk layout</td><td>Decided for you (LVM)</td><td>You choose</td><td>You choose</td></tr>
-      <tr><td>SSH on first boot</td><td class="yes">Yes</td><td>If you tick it</td><td>If you tick it</td></tr>
-      <tr><td>Firewall</td><td class="yes">ufw installed, one question to turn it on</td><td class="no">Not installed</td><td>ufw installed, off</td></tr>
-      <tr><td>Automatic security updates</td><td class="yes">On, Debian security only</td><td class="no">Off</td><td class="yes">On</td></tr>
+      <tr><td>Installer questions</td><td>Keyboard, hostname, user, password, disk</td><td>Many (mirror, tasks, partitions)</td><td>Several (network, storage, snaps)</td></tr>
+      <tr><td>Disk layout</td><td>Preconfigured (LVM)</td><td>Chosen by the user</td><td>Chosen by the user</td></tr>
+      <tr><td>SSH on first boot</td><td class="yes">Yes</td><td>Optional</td><td>Optional</td></tr>
+      <tr><td>Firewall</td><td class="yes">ufw installed, enabled with one question</td><td class="no">Not installed</td><td>ufw installed, disabled</td></tr>
+      <tr><td>Automatic security updates</td><td class="yes">Yes, Debian security only</td><td class="no">No</td><td class="yes">Yes</td></tr>
       <tr><td>Server summary at login</td><td class="yes">Yes (<code>beto status</code>)</td><td class="no">No</td><td>Yes (motd)</td></tr>
-      <tr><td>Backups</td><td class="yes">Built in, with space limits (<code>beto backup</code>)</td><td class="no">Install a tool yourself</td><td class="no">Install a tool yourself</td></tr>
-      <tr><td>Alerts on your phone</td><td class="yes">Built in, ntfy (<code>beto notify</code>)</td><td class="no">No</td><td class="no">No</td></tr>
-      <tr><td>Snap / cloud-init</td><td class="no">No</td><td class="no">No</td><td>Yes</td></tr>
-      <tr><td>Hardware support</td><td>Tested on one PC + VMs</td><td class="yes">Very wide</td><td class="yes">Very wide</td></tr>
-      <tr><td>Maturity</td><td class="a">Beta, one maintainer</td><td class="yes">Stable</td><td class="yes">Stable, LTS</td></tr>
+      <tr><td>Backups</td><td class="yes">Included, with space limits (<code>beto backup</code>)</td><td class="no">Separate tool required</td><td class="no">Separate tool required</td></tr>
+      <tr><td>Phone alerts</td><td class="yes">Included, through ntfy (<code>beto notify</code>)</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td>Snap and cloud-init</td><td class="no">No</td><td class="no">No</td><td>Yes</td></tr>
+      <tr><td>Hardware support</td><td>Tested on one PC and virtual machines</td><td class="yes">Very wide</td><td class="yes">Very wide</td></tr>
     </table>
     </div>
-    <p class="caption" style="margin-top:12px" data-i18n="cmp.cap">If you need wide hardware support or a guarantee, use Debian or Ubuntu. BetoOS is for people who like Debian and want it ready to go.</p>
-  </div>
-</section>
-
-<section id="download">
-  <div class="wrap">
-    <p class="kicker" data-i18n="dl.k">// download</p>
-    <h2 data-i18n="dl.h">Download BetoOS 1.1.0-beta.1</h2>
-    <div class="download">
-      <div class="warn" data-i18n="dl.warn">
-        <strong>⚠ This is a beta.</strong> BetoOS runs every day on real hardware (a Dell OptiPlex), but it is still being tested. <strong>Installing erases the whole disk</strong>, with no extra confirmation step. Try it in a virtual machine or a computer with nothing important on it.
-      </div>
-      <div class="actions" style="justify-content:flex-start">
-        <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.hybrid.iso">↓ betoos-1.1.0-beta.1-amd64.hybrid.iso</a>
-        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/tag/v1.1.0-beta.1" data-i18n="dl.notes">Release notes</a>
-        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.packages.txt" data-i18n="dl.pkgs">Package list</a>
-      </div>
-      <div class="hash mono">
-        <span class="d">SHA-256</span>
-        <code id="sha">f896297d673d5677f73eceec25199ec2a40b0c3c42f7b60ff21331502ac86508</code>
-        <button class="copy" type="button" data-copy="sha" data-i18n="dl.copy">copy</button>
-      </div>
-      <p class="d" style="margin-top:14px;font-size:.9rem" data-i18n="dl.meta">1.0 GB · amd64 · Debian 13 base · Kernel 6.12</p>
-    </div>
-  </div>
-</section>
-
-<section id="install">
-  <div class="wrap">
-    <p class="kicker" data-i18n="inst.k">// install</p>
-    <h2 data-i18n="inst.h">Requirements &amp; install</h2>
-    <div class="grid two">
-      <div class="card">
-        <h3 data-i18n="inst.c1h">You need</h3>
-        <ul data-i18n="inst.c1">
-          <li>A 64-bit Intel or AMD PC that boots in UEFI mode</li>
-          <li>2 GB RAM or more (8 GB recommended)</li>
-          <li>A 20 GB disk or larger (it will be erased)</li>
-          <li>Wired Ethernet with internet during install</li>
-          <li>A USB stick of 2 GB or more (it will be erased too)</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-i18n="inst.c2h">Tested on</h3>
-        <ul data-i18n="inst.c2">
-          <li>Dell OptiPlex 3060 (i3 8th gen, 8 GB, SATA SSD)</li>
-          <li>QEMU/KVM with UEFI and Secure Boot on</li>
-          <li>VirtualBox 7.2 (turn on “Enable EFI” in the VM settings)</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="step-title" data-i18n="inst.s1h">1. Download and check the ISO</h3>
-    <p data-i18n="inst.s1">Download the ISO from the button above. To check it on Windows, open PowerShell in your Downloads folder and run <code>Get-FileHash .\betoos-1.1.0-beta.1-amd64.hybrid.iso</code>. The result must match the SHA-256 shown above.</p>
-
-    <h3 class="step-title" data-i18n="inst.s2h">2. Write it to a USB stick with Rufus (Windows)</h3>
-    <ol class="steps" data-i18n="inst.s2">
-      <li>Download <a href="https://rufus.ie/">Rufus</a> and open it. Plug in the USB stick.</li>
-      <li><b>Device</b>: choose your USB stick. Double-check it's the right one: everything on it will be erased.</li>
-      <li><b>Boot selection</b>: click <b>SELECT</b> and choose <code>betoos-1.1.0-beta.1-amd64.hybrid.iso</code>.</li>
-      <li>Leave everything else as Rufus sets it (partition scheme, target system, file system). With DD mode, Rufus ignores those options.</li>
-      <li>Click <b>START</b>. <b>Only now</b> Rufus shows a window titled <i>“ISOHybrid image detected”</i>. Choose <b>Write in DD Image mode</b> and click <b>OK</b>.</li>
-      <li>Rufus warns that all data on the USB will be destroyed. Click <b>OK</b> and wait until the status bar says <b>READY</b>.</li>
-      <li>If Windows then says the USB “needs to be formatted”, click <b>Cancel</b>. That's normal: Windows can't read a Linux USB.</li>
-    </ol>
-    <p class="d" data-i18n="inst.s2linux">On Linux or macOS, instead of Rufus: <code>sudo dd if=betoos-1.1.0-beta.1-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> (replace <code>/dev/sdX</code> with your USB stick).</p>
-
-    <h3 class="step-title" data-i18n="inst.s3h">3. Prepare the computer</h3>
-    <ul class="plain" data-i18n="inst.s3">
-      <li>Enter the BIOS/UEFI setup (on Dell, press <b>F2</b> when it turns on).</li>
-      <li>Set <b>SATA Operation</b> to <b>AHCI</b> (not RAID), or the installer won't see the disk.</li>
-      <li>Boot mode: <b>UEFI</b>. Secure Boot can stay on.</li>
-      <li>Connect the network cable.</li>
-    </ul>
-
-    <h3 class="step-title" data-i18n="inst.s4h">4. Install</h3>
-    <ol class="steps" data-i18n="inst.s4">
-      <li>Boot from the USB stick (on Dell, press <b>F12</b> when it turns on and pick the USB under UEFI).</li>
-      <li>In the BetoOS menu choose <b>Install BetoOS</b>.</li>
-      <li>Choose your keyboard, the computer's name, your name, user and password, and the disk. The rest takes about 5 to 10 minutes.</li>
-      <li>When it finishes, remove the USB stick. The computer restarts into BetoOS.</li>
-      <li>Log in with your user and run <code>sudo beto setup</code> to set the time zone, see your IP, turn on the firewall and, if you want, phone alerts and backups. See <a href="#use">How to use beto</a>.</li>
-    </ol>
+    <p class="caption" style="margin-top:12px" data-i18n="cmp.cap">Debian and Ubuntu support a much wider range of hardware and offer long term support. BetoOS is intended for users who prefer Debian and want a server that is ready to use after installation.</p>
   </div>
 </section>
 
 <section id="license">
   <div class="wrap">
     <p class="kicker" data-i18n="lic.k">// license</p>
-    <h2 data-i18n="lic.h">License &amp; source code</h2>
-    <p data-i18n="lic.p1">BetoOS's own work (the <code>beto</code> tool, the <code>betoos-base</code> package and the build configuration) is released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0</a>. You can use, study, share and change it.</p>
-    <p data-i18n="lic.p2">The ISO also contains many Debian packages, each under its own free software license (GPL, LGPL, MIT, BSD and others). Their licenses are in <code>/usr/share/doc/*/copyright</code> on any installed system.</p>
-    <p data-i18n="lic.p3"><b>Source code.</b> Sources for every Debian package in this release are available from <a href="https://sources.debian.org/">sources.debian.org</a> and <a href="https://snapshot.debian.org/">snapshot.debian.org</a>, using the exact versions in the <a href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.packages.txt">package list</a>. For at least three years after this release, you can also ask for a copy of the complete corresponding source by <a href="https://github.com/amatac96/BetoOSweb/issues">opening an issue</a>.</p>
+    <h2 data-i18n="lic.h">License and source code</h2>
+    <p data-i18n="lic.p1">The BetoOS components (the <code>beto</code> tool, the <code>betoos-base</code> package and the build configuration) are released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0</a>. You may use, study, share and modify them.</p>
+    <p data-i18n="lic.p2">The ISO also contains Debian packages, each under its own free software license (GPL, LGPL, MIT, BSD and others). Their licenses are available in <code>/usr/share/doc/*/copyright</code> on any installed system.</p>
+    <p data-i18n="lic.p3"><b>Source code.</b> The source of every Debian package in this release is available from <a href="https://sources.debian.org/">sources.debian.org</a> and <a href="https://snapshot.debian.org/">snapshot.debian.org</a>, using the exact versions in the <a href="https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.packages.txt">package list</a>. For at least three years after this release, a copy of the complete corresponding source can also be requested by <a href="https://github.com/amatac96/BetoOSweb/issues">opening an issue</a>.</p>
     <p class="d" data-i18n="lic.p4">Provided “as is”, without warranty of any kind. See the license for details.</p>
   </div>
 </section>
@@ -561,12 +302,12 @@ sudo tailscale up</pre>
 
 <footer>
   <div class="wrap">
-    <p data-i18n="foot.1">BetoOS is made by <a href="https://amatac96.github.io/">Alberto</a>. Questions and bug reports: <a href="https://github.com/amatac96/BetoOSweb/issues">GitHub issues</a>.</p>
+    <p data-i18n="foot.1">BetoOS is developed by <a href="https://amatac96.github.io/">amatac96 (Alberto)</a>. Questions and bug reports: <a href="https://github.com/amatac96/BetoOSweb/issues">GitHub issues</a> or Discord: <b>@amatac96</b>.</p>
     <p data-i18n="foot.2">BetoOS is built on Debian but is not affiliated with or endorsed by the Debian Project. Debian is a registered trademark of Software in the Public Interest, Inc.</p>
   </div>
 </footer>
 
 <script src="bootlog.js?v=2"></script>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=4"></script>
 </body>
 </html>

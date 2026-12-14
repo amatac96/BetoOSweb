@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using beto · BetoOS</title>
+  <meta name="description" content="How to use the beto command: status, setup, hardware, ports, phone alerts, backups and updates.">
+  <meta name="es-title" content="Cómo usar beto · BetoOS">
+  <meta name="es-description" content="Cómo usar el comando beto: estado, configuración, hardware, puertos, avisos al celular, respaldos y actualizaciones.">
+  <meta property="og:title" content="Using beto · BetoOS">
+  <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<div class="bootlog" aria-hidden="true"></div>
+
+<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.1.0-beta.1). Test it on a spare computer or in a virtual machine before relying on it.</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="g">beto@os</span>:<span class="b">~</span>$</a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav.home">Overview</a>
+      <a href="guide.html" aria-current="page" data-i18n="nav.guide">Guide</a>
+      <a href="install.html" data-i18n="nav.install">Install</a>
+      <a class="cta" href="download.html" data-i18n="nav.download">Download</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="subpage">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker" data-i18n="guide.k">// guide</p>
+    <h1 data-i18n="guide.h">Using beto</h1>
+    <p class="sub" data-i18n="guide.sub"><code>beto</code> is the BetoOS administration command. It covers tasks that standard Linux commands do not solve in a single step; everything else is done with the usual Debian tools. Run <code>beto help</code> on the server for a summary.</p>
+    <nav class="use-index">
+      <a href="#status">status</a><a href="#setup">setup</a><a href="#hardware">hardware</a><a href="#ports">ports</a><a href="#notify">notify</a><a href="#backup">backup</a><a href="#update" data-i18n="guide.idx.upd">updates</a><a href="#tailscale">Tailscale</a>
+    </nav>
+  </div>
+</section>
+
+<section class="guide">
+  <div class="wrap">
+
+    <div class="use" id="status">
+      <div>
+        <h3 data-i18n="g.st.h">Server summary: <code>beto status</code></h3>
+        <p data-i18n="g.st">Displayed automatically at every login. It reports the IP address, the Tailscale address when installed, CPU temperature, memory, disk usage, disk health (SMART), the last backup, the firewall state and pending updates. It also indicates when an update requires a reboot.</p>
+<pre class="cmd" data-i18n="g.st.cmd"><span class="d">$</span> beto status
+<span class="d">$</span> sudo beto status    <span class="d"># also checks disk health again</span></pre>
+      </div>
+      <div id="setup">
+        <h3 data-i18n="g.su.h">Initial configuration: <code>sudo beto setup</code></h3>
+        <p data-i18n="g.su">Run it once after installation; it can be repeated at any time. It sets the time zone, shows the IP and MAC addresses to reserve in the router, offers to enable the firewall and, optionally, configures phone alerts and backups. <b>Both remain disabled if you accept the defaults.</b></p>
+<pre class="cmd"><span class="d">$</span> sudo beto setup</pre>
+      </div>
+    </div>
+
+    <div class="use" id="hardware">
+      <div>
+        <h3 data-i18n="g.hw.h">Hardware inventory: <code>beto hardware</code></h3>
+        <p data-i18n="g.hw">A single report with the model and serial number (the service tag on Dell computers), BIOS version, Secure Boot state, CPU and temperature, each memory slot (occupied or empty), every disk with its health, network adapters with their link speed, and graphics. Useful when planning a memory or storage upgrade.</p>
+<pre class="cmd" data-i18n="g.hw.cmd"><span class="d">$</span> beto hardware
+<span class="d">$</span> sudo beto hardware  <span class="d"># adds serial, memory slots and disk health</span></pre>
+      </div>
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto hardware</span></div>
+<pre>  <span class="w">Machine</span>
+  <span class="g">Model      </span> Dell Inc. OptiPlex 3060
+  <span class="g">Serial     </span> 1A2B3C4  <span class="d">(Dell: service tag)</span>
+  <span class="g">Boot       </span> UEFI, Secure Boot on
+
+  <span class="w">Processor and memory</span>
+  <span class="g">CPU        </span> Intel Core i3-8100T @ 3.10GHz
+              4 cores / 4 threads — CPU 37 °C
+  <span class="g">Memory     </span> 7.6 GB usable
+              DIMM1: 8 GB DDR4 2667 MT/s
+              DIMM2: <span class="d">empty</span>
+
+  <span class="w">Storage</span>
+  <span class="g">Disks      </span> sda  119.2G  SSD  <span class="d">(system)</span>
+              — health <span class="g">PASSED</span>
+
+  <span class="w">Network and graphics</span>
+  <span class="g">Network    </span> enp1s0  <span class="g">connected</span> 1000 Mb/s
+              Intel I219-V  <span class="d">(driver e1000e)</span></pre>
+      </div>
+    </div>
+
+    <div class="use stack" id="ports">
+      <div>
+        <h3 data-i18n="g.po.h">Network exposure: <code>beto ports</code></h3>
+        <p data-i18n="g.po">Lists the programs listening on the network and who can reach them. <b>LISTENS ON</b> indicates whether a program accepts connections only from the server itself, from the local network, only through Tailscale or from all networks. <b>FROM HOME NETWORK</b> evaluates each port against the firewall rules. “All networks” does not mean the internet: the router only forwards traffic from the internet when a port is explicitly opened. Run it with <code>sudo</code> to see every program name and the firewall rules.</p>
+      </div>
+      <div class="term">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto ports</span></div>
+<pre><span class="w">  PORT    PROTO PROGRAM          LISTENS ON          FROM HOME NETWORK        FROM TAILSCALE</span>
+  22      tcp   sshd             all networks        <span class="g">open</span>                     <span class="g">yes</span>
+  5432    tcp   postgres         this server only    <span class="d">—                        —</span>
+  41641   udp   tailscaled       all networks        <span class="d">blocked</span>                  <span class="g">yes</span></pre>
+      </div>
+    </div>
+
+    <div class="use stack" id="notify">
+      <div>
+        <h3 data-i18n="g.no.h">Phone alerts: <code>beto notify</code></h3>
+        <p data-i18n="g.no">BetoOS can send notifications to a phone through <a href="https://ntfy.sh/">ntfy</a>, a free and open source application that requires no account. This feature is <b>disabled</b> until you configure it.</p>
+        <ol class="steps" data-i18n="g.no.steps">
+          <li>Install the <b>ntfy</b> app on your phone (Google Play, F-Droid or App Store).</li>
+          <li>On the server, run <code>sudo beto notify setup</code>. It generates a private topic, for example <code>betoos-k3j9x0w2m1p8q7zt</code>.</li>
+          <li>In the app, tap <b>+</b> and subscribe to that topic.</li>
+          <li>Press Enter on the server to send a test notification.</li>
+        </ol>
+        <p data-i18n="g.no.how">The server is checked every 15 minutes, and an alert is sent <b>only when a condition changes</b>; the same alert is never repeated. Each alert can be enabled or disabled:</p>
+        <div class="table-wrap">
+        <table class="mini" data-i18n="g.no.table">
+          <tr><th>Alert</th><th>Condition</th><th>Default</th></tr>
+          <tr><td>boot</td><td>The server started, including after a power outage</td><td class="yes">on</td></tr>
+          <tr><td>disk-health</td><td>The disk reports a failure (always audible)</td><td class="yes">on</td></tr>
+          <tr><td>temp</td><td>CPU temperature at or above 80 °C</td><td class="yes">on</td></tr>
+          <tr><td>disk-full</td><td>Disk usage at or above 90%</td><td class="yes">on</td></tr>
+          <tr><td>reboot</td><td>An update requires a reboot</td><td class="yes">on</td></tr>
+          <tr><td>services</td><td>A service stopped with an error</td><td class="yes">on</td></tr>
+          <tr><td>backup</td><td>A backup failed, or its disk is nearly full</td><td class="yes">on</td></tr>
+          <tr><td>updates</td><td>Updates are pending</td><td class="no">off</td></tr>
+          <tr><td>summary</td><td>Daily summary of the server</td><td class="no">off</td></tr>
+        </table>
+        </div>
+<pre class="cmd" data-i18n="g.no.cmd"><span class="d">$</span> beto notify                          <span class="d"># settings and alerts</span>
+<span class="d">$</span> sudo beto notify on summary          <span class="d"># enable one alert (off disables it)</span>
+<span class="d">$</span> sudo beto notify set temp 75         <span class="d"># temperature limit, °C</span>
+<span class="d">$</span> sudo beto notify set disk 85         <span class="d"># disk usage limit, %</span>
+<span class="d">$</span> sudo beto notify set summary 09:00   <span class="d"># time of the daily summary</span>
+<span class="d">$</span> sudo beto notify set quiet 23:00-07:00   <span class="d"># silent hours</span>
+<span class="d">$</span> sudo beto notify off                 <span class="d"># disable all alerts, keep settings</span></pre>
+        <h4 data-i18n="g.no.own.h">Custom alerts</h4>
+        <p data-i18n="g.no.own">Any script can send a message with <code>beto notify send "message" "title"</code>. The following example reports when a website stops responding; schedule it every 10 minutes with <code>crontab -e</code>:</p>
+<pre class="cmd" data-i18n="g.no.script">#!/bin/bash
+<span class="d"># /home/user/check-site.sh</span>
+if ! curl -fs --max-time 10 https://example.com &gt;/dev/null; then
+    beto notify send "The website is not responding" "Website down"
+fi
+
+<span class="d"># crontab -e</span>
+*/10 * * * * /home/user/check-site.sh</pre>
+        <p class="d small-note" data-i18n="g.no.free">The public ntfy.sh service is free for normal use and only limits the number of messages per address and day; BetoOS sends very few. A private ntfy server can be used instead with <code>sudo beto notify set server https://…</code>. Keep the topic private, since anyone who knows it can read the alerts.</p>
+      </div>
+    </div>
+
+    <div class="use stack" id="backup">
+      <div>
+        <h3 data-i18n="g.bk.h">Backups with space limits: <code>beto backup</code></h3>
+        <p data-i18n="g.bk">Also <b>disabled</b> until configured. It stores <code>/etc</code>, <code>/home</code>, <code>/root</code>, the BetoOS settings and the list of installed packages in a single compressed file on a USB drive or external disk (ext4, exFAT, FAT32 or NTFS). The disk is mounted only while a backup is running.</p>
+        <ol class="steps" data-i18n="g.bk.steps">
+          <li>Connect the USB drive or external disk.</li>
+          <li>Run <code>sudo beto backup setup</code> and select the disk, the number of backups to keep, the maximum size and whether to run a backup every night at 03:00.</li>
+          <li>The first backup is created immediately, and <code>beto status</code> shows the most recent one at every login.</li>
+        </ol>
+        <p data-i18n="g.bk.how">The following limits prevent backups from filling the disk:</p>
+        <div class="table-wrap">
+        <table class="mini prot" data-i18n="g.bk.table">
+          <tr><th>Protection</th><th>Default</th></tr>
+          <tr><td>Only the most recent backups are kept; older ones are deleted</td><td>3</td></tr>
+          <tr><td>Maximum size of one backup; if exceeded, the backup stops and the partial file is removed</td><td>5 GB</td></tr>
+          <tr><td>Space always kept free on the backup disk</td><td>20%</td></tr>
+          <tr><td>Free space is verified before writing; if it is insufficient even after removing old backups, nothing is deleted and the error is reported</td><td class="yes">always</td></tr>
+          <tr><td>The last valid backup is never deleted</td><td class="yes">always</td></tr>
+          <tr><td>Alert when the backup disk reaches 85%</td><td class="yes">always</td></tr>
+        </table>
+        </div>
+<pre class="cmd" data-i18n="g.bk.cmd"><span class="d">$</span> sudo beto backup                     <span class="d"># settings and last backup</span>
+<span class="d">$</span> sudo beto backup run                 <span class="d"># back up now</span>
+<span class="d">$</span> sudo beto backup list                <span class="d"># the newest is number 1</span>
+<span class="d">$</span> sudo beto backup delete 3            <span class="d"># delete one backup</span>
+<span class="d">$</span> sudo beto backup clean --keep 2      <span class="d"># keep only the newest 2</span>
+<span class="d">$</span> sudo beto backup clean --older 30d   <span class="d"># delete backups older than 30 days</span>
+<span class="d">$</span> sudo beto backup restore 1 etc/ssh   <span class="d"># recover files</span>
+<span class="d">$</span> sudo beto backup set keep 5          <span class="d"># also: max 10G, free 15, time 02:30</span>
+<span class="d">$</span> sudo beto backup off                 <span class="d"># disable the daily backup</span></pre>
+        <p data-i18n="g.bk.restore"><b>Restoring never overwrites the system.</b> Files are extracted into <code>/var/tmp/betoos-restore-…</code>, and you copy back only what you need.</p>
+      </div>
+    </div>
+
+    <div class="use" id="update">
+      <div>
+        <h3 data-i18n="g.up.h">Updates</h3>
+        <p data-i18n="g.up">Debian security fixes are installed automatically every day. All other updates, including new versions of BetoOS and <code>beto</code>, are applied with the standard update command. When <code>beto status</code> reports <b>Reboot required</b>, reboot at a convenient time.</p>
+<pre class="cmd" data-i18n="g.up.cmd"><span class="d">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade
+<span class="d">$</span> sudo reboot          <span class="d"># only when beto status requests it</span></pre>
+      </div>
+      <div id="tailscale">
+        <h3 data-i18n="g.ts.h">Remote access with Tailscale (optional)</h3>
+        <p data-i18n="g.ts">Tailscale gives the server a private address that can be reached from any of your devices without opening ports on the router. It is not installed by default. Its one line installer does not recognize BetoOS yet, so install it from the Tailscale repository for Debian 13:</p>
+<pre class="cmd">curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | sudo tee /usr/share/keyrings/tailscale-archive-keyring.gpg &gt;/dev/null
+curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | sudo tee /etc/apt/sources.list.d/tailscale.list
+sudo apt update &amp;&amp; sudo apt install tailscale
+sudo tailscale up</pre>
+        <p class="d small-note" data-i18n="g.ts.note">After that, <code>beto status</code> shows the Tailscale address. In the Tailscale admin console, select <b>Disable key expiry</b> for the server so that it stays connected.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot.1">BetoOS is developed by <a href="https://amatac96.github.io/">amatac96 (Alberto)</a>. Questions and bug reports: <a href="https://github.com/amatac96/BetoOSweb/issues">GitHub issues</a> or Discord: <b>@amatac96</b>.</p>
+    <p data-i18n="foot.2">BetoOS is built on Debian but is not affiliated with or endorsed by the Debian Project. Debian is a registered trademark of Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="bootlog.js?v=2"></script>
+<script src="i18n.js?v=4"></script>
+</body>
+</html>
