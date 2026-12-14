@@ -183,3 +183,23 @@ ul.plain li { padding-left: 18px; position: relative; margin: 6px 0; }
 ul.plain li::before { content: "›"; position: absolute; left: 2px; color: var(--green); font-weight: 700; }
 #install code { word-break: break-all; }
 @media (max-width: 860px) { .topbar-inner { justify-content: space-between; } }
+
+/* Hero background: faint scrolling boot log */
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+.bootlog {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none;
+  opacity: .24; text-align: left;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 50%, #000 90%);
+          mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.55) 50%, #000 90%);
+}
+.bootlog pre {
+  font: 12px/1.7 Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", monospace;
+  color: #9fb3a4; white-space: pre; padding: 0 24px;
+  animation: bootscroll 90s linear infinite;
+}
+.bootlog .ok { color: var(--green); font-weight: 700; }
+.bootlog .ts { color: #6e7f73; }
+@keyframes bootscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: reduce) { .bootlog pre { animation: none; } }
+@media (max-width: 560px) { .bootlog { opacity: .14; } .bootlog pre { font-size: 10px; } }
