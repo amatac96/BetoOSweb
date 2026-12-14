@@ -5,7 +5,7 @@
   var ES = {
     // Shared
     "strip": "BetoOS está en <strong>beta pública</strong> (1.1.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
-    "nav.home": "Inicio", "nav.guide": "Guía", "nav.install": "Instalar", "nav.download": "Descargar",
+    "nav.home": "Inicio", "nav.guide": "Comandos", "nav.install": "Instalar", "nav.download": "Descargar",
     "foot.1": "BetoOS es desarrollado por <a href=\"https://amatac96.github.io/\">amatac96 (Alberto)</a>. Preguntas y reportes de errores: <a href=\"https://github.com/amatac96/BetoOSweb/issues\">GitHub issues</a> o Discord: <b>@amatac96</b>.",
     "foot.2": "BetoOS está basado en Debian, pero no está afiliado ni respaldado por el Proyecto Debian. Debian es una marca registrada de Software in the Public Interest, Inc.",
 
@@ -25,11 +25,15 @@
     "what.c3h": "Base Debian",
     "what.c3": "Todos los paquetes provienen de Debian 13. Las actualizaciones de seguridad se instalan automáticamente desde Debian, y las actualizaciones de BetoOS llegan desde su propio repositorio firmado.",
 
+    "what.bh": "El comando <code>beto</code>",
+    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular y los respaldos en un disco externo. Todo lo demás se administra con las herramientas estándar de Debian.",
+    "what.bbtn": "Ver todos los comandos →",
+
     "look.k": "// pantallas",
     "look.h": "Pantallas",
     "look.t1": "tty1: pantalla de inicio de sesión",
     "look.t2": "beto status (se muestra en cada inicio de sesión)",
-    "look.more": "Consulta la guía de todos los comandos de beto →",
+    "look.more": "Ver todos los comandos de beto →",
 
     "in.k": "// software incluido",
     "in.h": "Qué se instala",
@@ -77,8 +81,8 @@
     "lic.p4": "Se ofrece “tal cual”, sin garantía de ningún tipo. Consulta la licencia para más detalles.",
 
     // Guide
-    "guide.k": "// guía",
-    "guide.h": "Cómo usar beto",
+    "guide.k": "// comandos",
+    "guide.h": "El comando beto",
     "guide.sub": "<code>beto</code> es el comando de administración de BetoOS. Resuelve tareas que los comandos estándar de Linux no cubren en un solo paso; todo lo demás se hace con las herramientas habituales de Debian. Ejecuta <code>beto help</code> en el servidor para ver un resumen.",
     "guide.idx.upd": "actualizaciones",
     "g.st.h": "Resumen del servidor: <code>beto status</code>",
@@ -182,7 +186,7 @@
       "<li>Elige la distribución del teclado, el nombre del equipo, tu nombre, nombre de usuario y contraseña, y el disco de destino. El instalador completa el resto de forma automática.</li>" +
       "<li>Al terminar la instalación, retira la memoria USB. La computadora se reinicia en BetoOS.</li>",
     "inst.s5h": "5. Primer inicio de sesión",
-    "inst.s5": "Inicia sesión con tu usuario y ejecuta <code>sudo beto setup</code>. Configura la zona horaria, muestra la dirección IP para reservarla en el router, activa el firewall y, de forma opcional, configura los avisos al celular y los respaldos. La <a href=\"guide.html\">guía</a> describe todos los comandos de <code>beto</code>.",
+    "inst.s5": "Inicia sesión con tu usuario y ejecuta <code>sudo beto setup</code>. Configura la zona horaria, muestra la dirección IP para reservarla en el router, activa el firewall y, de forma opcional, configura los avisos al celular y los respaldos. Todos los comandos de <code>beto</code> se describen en la <a href=\"commands.html\">página de comandos</a>.",
 
     // Download
     "dlp.k": "// descarga",
