@@ -205,3 +205,42 @@ ul.plain li::before { content: "›"; position: absolute; left: 2px; color: var(
 @keyframes bootscroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .bootlog pre { animation: none; } }
 @media (max-width: 560px) { .bootlog { opacity: .12; } .bootlog pre { font-size: 10px; } .bootlog pre + pre { display: none; } }
+
+/* "New in 1.1" line under the hero */
+.hero .new { color: var(--text); max-width: 640px; margin: -12px auto 26px; font-size: .95rem; }
+.tag {
+  font: 700 .72rem "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .05em;
+  color: #0d1117; background: var(--green); border-radius: 5px; padding: 2px 7px; margin-right: 6px;
+}
+
+/* How to use beto */
+.use-index { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.use-index a {
+  font: 500 .85rem "JetBrains Mono", ui-monospace, Consolas, monospace;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--text); background: var(--panel);
+}
+.use-index a:hover { border-color: var(--green); color: var(--green); text-decoration: none; }
+.use {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start;
+  padding: 30px 0; border-bottom: 1px solid var(--line);
+}
+.use:last-child { border-bottom: 0; }
+.use.stack { grid-template-columns: 1fr; }
+.use > div { min-width: 0; }
+.use h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.use h3 code { font-size: .95em; color: var(--green); }
+.use h4 { color: #fff; font-size: 1rem; margin: 22px 0 6px; }
+.use p { color: var(--text); }
+.use .term { margin: 0; }
+.use ol.steps { margin: 6px 0 14px; }
+pre.cmd {
+  background: #0a0d12; border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; margin: 10px 0 14px; overflow-x: auto; font-size: .84rem; line-height: 1.55;
+  font-family: Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+table.mini { margin: 6px 0 14px; font-size: .9rem; }
+table.mini td:first-child { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; color: var(--text); }
+.small-note { font-size: .88rem; }
+@media (max-width: 860px) { .use { grid-template-columns: 1fr; } }
+table.mini.prot td:first-child { font-family: inherit; white-space: normal; }
+table.mini th:last-child, table.mini td:last-child { white-space: nowrap; }
