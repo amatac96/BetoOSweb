@@ -7,7 +7,7 @@
     "nav.what": "Qué es", "nav.look": "Pantallas", "nav.inside": "Qué trae", "nav.compare": "Diferencias",
     "nav.use": "Usar beto", "nav.install": "Instalar", "nav.license": "Licencia", "nav.download": "Descargar",
 
-    "hero.h1": "Un sistema de servidor limpio. Nada extra.",
+    "hero.h1": "Debian completo. Ligero. Hecho para homelabs.",
     "hero.lead": "BetoOS es un servidor Linux solo de consola, construido sobre Debian 13 “Trixie”. Se instala en unos minutos, arranca con SSH y firewall listos, y deja el resto de la máquina para lo que de verdad quieres correr.",
     "hero.dl": "↓ Descargar la beta 1.1 (ISO, 1.0 GB)",
     "hero.new": "<span class=\"tag\">NUEVO EN 1.1</span> Respaldos que no pueden llenar tu disco, avisos a tu celular, <code>beto hardware</code> y <code>beto ports</code>. <a href=\"#use\">Mira cómo usarlos →</a>",
