@@ -154,3 +154,14 @@ footer p { margin-bottom: 8px; }
   .grid, .grid.two, .shots { grid-template-columns: 1fr; }
   .nav { display: none; }
 }
+
+/* ASCII art: system monospace fonts that include box-drawing glyphs.
+   (The Google Fonts build of JetBrains Mono lacks them, which misaligned the banner.) */
+.ascii, .term pre {
+  font-family: Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+.ascii { line-height: 1; text-shadow: 0 0 12px rgba(63,185,80,.25); }
+
+.term pre.art > .g:first-child { display: block; line-height: 1; margin-bottom: -1.45em; }
+.banner { display: block; margin: 0 auto; width: min(560px, 92%); height: auto; filter: drop-shadow(0 0 18px rgba(63,185,80,.25)); }
