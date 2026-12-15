@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The beto command · BetoOS</title>
-  <meta name="description" content="How to use the beto command: status, setup, hardware, ports, phone alerts, backups and updates.">
+  <meta name="description" content="How to use the beto command: status, setup, hardware, ports, phone alerts, backups, learning Linux and updates.">
   <meta name="es-title" content="El comando beto · BetoOS">
-  <meta name="es-description" content="Cómo usar el comando beto: estado, configuración, hardware, puertos, avisos al celular, respaldos y actualizaciones.">
+  <meta name="es-description" content="Cómo usar el comando beto: estado, configuración, hardware, puertos, avisos al celular, respaldos, aprender Linux y actualizaciones.">
   <meta property="og:title" content="The beto command · BetoOS">
   <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs.">
   <meta name="theme-color" content="#0d1117">
@@ -44,7 +44,7 @@
     <h1 data-i18n="guide.h">The beto command</h1>
     <p class="sub" data-i18n="guide.sub"><code>beto</code> is the BetoOS administration command. It covers tasks that standard Linux commands do not solve in a single step; everything else is done with the usual Debian tools. Run <code>beto help</code> on the server for a summary.</p>
     <nav class="use-index">
-      <a href="#status">status</a><a href="#setup">setup</a><a href="#hardware">hardware</a><a href="#ports">ports</a><a href="#notify">notify</a><a href="#backup">backup</a><a href="#update" data-i18n="guide.idx.upd">updates</a><a href="#tailscale">Tailscale</a>
+      <a href="#status">status</a><a href="#setup">setup</a><a href="#hardware">hardware</a><a href="#ports">ports</a><a href="#notify">notify</a><a href="#backup">backup</a><a href="#learn">learn</a><a href="#update" data-i18n="guide.idx.upd">updates</a><a href="#tailscale">Tailscale</a>
     </nav>
   </div>
 </section>
@@ -191,6 +191,18 @@ fi
       </div>
     </div>
 
+    <div class="use stack" id="learn">
+      <div>
+        <h3 data-i18n="g.le.h">Learn Linux: <code>beto learn</code></h3>
+        <p data-i18n="g.le">For people new to Linux. <code>beto learn</code> shows a short sheet for each topic with the commands that matter and real data from the server, such as its IP address, the firewall state or the free disk space. <code>beto learn tour</code> is a guided tour of about 15 minutes: each step explains one command, you type it, and beto checks it before running it.</p>
+<pre class="cmd" data-i18n="g.le.cmd"><span class="d">$</span> beto learn                 <span class="d"># menu of topics</span>
+<span class="d">$</span> beto learn network         <span class="d"># also: files, software, services, disk, users</span>
+<span class="d">$</span> beto learn tour            <span class="d"># guided tour, 22 steps</span>
+<span class="d">$</span> beto learn tour 12         <span class="d"># continue from step 12</span></pre>
+        <p data-i18n="g.le.note">During the tour, <code>skip</code> moves to the next step and <code>quit</code> pauses it and shows the step to continue from. The practice folder is removed at the end, and the optional software part installs a small program and removes it again, so the server is left as it was. Nothing runs in the background.</p>
+      </div>
+    </div>
+
     <div class="use" id="update">
       <div>
         <h3 data-i18n="g.up.h">Updates</h3>
@@ -222,6 +234,6 @@ sudo tailscale up</pre>
 </footer>
 
 <script src="bootlog.js?v=2"></script>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 </body>
 </html>

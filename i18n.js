@@ -4,7 +4,7 @@
 (function () {
   var ES = {
     // Shared
-    "strip": "BetoOS está en <strong>beta pública</strong> (1.1.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
+    "strip": "BetoOS está en <strong>beta pública</strong> (1.1.0-beta.2). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
     "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "foot.1": "BetoOS es desarrollado por <a href=\"https://amatac96.github.io/\">amatac96 (Alberto)</a>. Preguntas y reportes de errores: <a href=\"https://github.com/amatac96/BetoOSweb/issues\">GitHub issues</a> o Discord: <b>@amatac96</b>.",
     "foot.2": "BetoOS está basado en Debian, pero no está afiliado ni respaldado por el Proyecto Debian. Debian es una marca registrada de Software in the Public Interest, Inc.",
@@ -26,7 +26,7 @@
     "what.c3": "Todos los paquetes provienen de Debian 13. Las actualizaciones de seguridad se instalan automáticamente desde Debian, y las actualizaciones de BetoOS llegan desde su propio repositorio firmado.",
 
     "what.bh": "El comando <code>beto</code>",
-    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular y los respaldos en un disco externo. Todo lo demás se administra con las herramientas estándar de Debian.",
+    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular, los respaldos en un disco externo y una introducción guiada a Linux para quien empieza. Todo lo demás se administra con las herramientas estándar de Debian.",
     "what.bbtn": "Ver todos los comandos →",
 
     "look.k": "// pantallas",
@@ -149,6 +149,13 @@
       "<span class=\"d\">$</span> sudo beto backup set keep 5          <span class=\"d\"># también: max 10G, free 15, time 02:30</span>\n" +
       "<span class=\"d\">$</span> sudo beto backup off                 <span class=\"d\"># desactivar el respaldo diario</span>",
     "g.bk.restore": "<b>Restaurar nunca sobrescribe el sistema.</b> Los archivos se extraen en <code>/var/tmp/betoos-restore-…</code> y tú copias de regreso solo lo que necesites.",
+    "g.le.h": "Aprender Linux: <code>beto learn</code>",
+    "g.le": "Para quien empieza con Linux. <code>beto learn</code> muestra una hoja corta por tema con los comandos que importan y datos reales del servidor, como su dirección IP, el estado del firewall o el espacio libre en disco. <code>beto learn tour</code> es un recorrido guiado de unos 15 minutos: cada paso explica un comando, tú lo escribes y beto lo revisa antes de ejecutarlo.",
+    "g.le.cmd": "<span class=\"d\">$</span> beto learn                 <span class=\"d\"># menú de temas</span>\n" +
+      "<span class=\"d\">$</span> beto learn network         <span class=\"d\"># también: files, software, services, disk, users</span>\n" +
+      "<span class=\"d\">$</span> beto learn tour            <span class=\"d\"># recorrido guiado, 22 pasos</span>\n" +
+      "<span class=\"d\">$</span> beto learn tour 12         <span class=\"d\"># continuar desde el paso 12</span>",
+    "g.le.note": "Durante el recorrido, <code>skip</code> pasa al siguiente paso y <code>quit</code> lo pausa y muestra desde qué paso continuar. La carpeta de práctica se borra al final, y la parte opcional de software instala un programa pequeño y lo vuelve a quitar, así que el servidor queda como estaba. Nada se ejecuta en segundo plano.",
     "g.up.h": "Actualizaciones",
     "g.up": "Los parches de seguridad de Debian se instalan automáticamente cada día. El resto de las actualizaciones, incluidas las versiones nuevas de BetoOS y de <code>beto</code>, se aplican con el comando de actualización estándar. Cuando <code>beto status</code> indique <b>Reboot required</b>, reinicia en un momento conveniente.",
     "g.up.cmd": "<span class=\"d\">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade\n<span class=\"d\">$</span> sudo reboot          <span class=\"d\"># solo cuando beto status lo solicite</span>",
@@ -207,7 +214,12 @@
     "hist.latest": "Más reciente",
     "hist.upd": "Solo actualización",
     "hist.first": "Primera beta pública",
+    "hist.iso": "ISO más reciente",
     "hist.notes": "Notas de la versión e ISO",
+    "hist.r112": "<li><code>beto learn</code>: una hoja corta por tema (archivos, software, servicios, red, disco y usuarios) con los comandos que importan y datos reales del servidor.</li>" +
+      "<li><code>beto learn tour</code>: un recorrido guiado de Linux en 22 pasos. Cada paso explica un comando, tú lo escribes y beto lo revisa antes de ejecutarlo. Se puede pausar y continuar después.</li>" +
+      "<li>La pantalla de inicio de sesión sugiere <code>beto learn</code> hasta que se ejecuta <code>beto setup</code>.</li>" +
+      "<li>Se distribuye solo mediante <code>apt</code>. Un servidor instalado con la ISO 1.1.0-beta.1 la recibe con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.r110": "<li><code>beto backup</code>: respaldos en una memoria USB o disco externo, con límites de cantidad, tamaño y espacio libre. Incluye listado, eliminación, limpieza y restauración.</li>" +
       "<li><code>beto notify</code>: avisos al celular mediante ntfy cuando el servidor arranca, un disco falla, el CPU se sobrecalienta, el disco se llena, se requiere reiniciar, un servicio falla o un respaldo falla. También pueden enviarse mensajes propios desde scripts.</li>" +
       "<li><code>beto hardware</code>: inventario de hardware con modelo, número de serie, BIOS, CPU, ranuras de memoria, discos, adaptadores de red y gráficos.</li>" +
