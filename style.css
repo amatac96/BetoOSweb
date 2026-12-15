@@ -286,3 +286,7 @@ main.subpage section.guide { padding-top: 8px; }
 .badge-soon { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; vertical-align: middle; }
 .card.az h3 { color: var(--blue); }
 @media (max-width: 860px) { .az-split { grid-template-columns: 1fr; } }
+.azb { display: block; line-height: 1.2; margin: 8px 0; }
+.azb i { display: inline-block; width: 1ch; height: 1.2em; vertical-align: top; }
+.azn { color: #60a5fa; }
+.azs { color: #94a3b8; }
