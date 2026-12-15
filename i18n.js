@@ -4,7 +4,7 @@
 (function () {
   var ES = {
     // Shared
-    "strip": "BetoOS está en <strong>beta pública</strong> (1.1.0-beta.2). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
+    "strip": "BetoOS está en <strong>beta pública</strong> (1.2.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
     "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "foot.1": "BetoOS es desarrollado por <a href=\"https://amatac96.github.io/\">amatac96 (Alberto)</a>. Preguntas y reportes de errores: <a href=\"https://github.com/amatac96/BetoOSweb/issues\">GitHub issues</a> o Discord: <b>@amatac96</b>.",
     "foot.2": "BetoOS está basado en Debian, pero no está afiliado ni respaldado por el Proyecto Debian. Debian es una marca registrada de Software in the Public Interest, Inc.",
@@ -26,7 +26,7 @@
     "what.c3": "Todos los paquetes provienen de Debian 13. Las actualizaciones de seguridad se instalan automáticamente desde Debian, y las actualizaciones de BetoOS llegan desde su propio repositorio firmado.",
 
     "what.bh": "El comando <code>beto</code>",
-    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular, los respaldos en un disco externo y una introducción guiada a Linux para quien empieza. Todo lo demás se administra con las herramientas estándar de Debian.",
+    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular, los respaldos en un disco externo, una introducción guiada a Linux para quien empieza y la base de datos opcional AzulDB, que se instala con un comando. Todo lo demás se administra con las herramientas estándar de Debian.",
     "what.bbtn": "Ver todos los comandos →",
 
     "look.k": "// pantallas",
@@ -156,6 +156,18 @@
       "<span class=\"d\">$</span> beto learn tour            <span class=\"d\"># recorrido guiado, 22 pasos</span>\n" +
       "<span class=\"d\">$</span> beto learn tour 12         <span class=\"d\"># continuar desde el paso 12</span>",
     "g.le.note": "Durante el recorrido, <code>skip</code> pasa al siguiente paso y <code>quit</code> lo pausa y muestra desde qué paso continuar. La carpeta de práctica se borra al final, y la parte opcional de software instala un programa pequeño y lo vuelve a quitar, así que el servidor queda como estaba. Nada se ejecuta en segundo plano.",
+    "g.in.h": "Software opcional: <code>beto install</code>",
+    "g.in": "BetoOS no incluye nada más allá del sistema base. El software opcional se agrega con un comando y se quita igual de fácil. Hoy ofrece <b>AzulDB</b>, una base de datos basada en PostgreSQL 19 que se distribuye aparte de BetoOS.",
+    "g.in.steps": "<li>Ejecuta <code>sudo beto install azuldb</code>. Agrega los repositorios de PostgreSQL y AzulDB, con llaves que vienen dentro de BetoOS, e instala AzulDB.</li>" +
+      "<li>AzulDB pregunta el idioma (inglés o español), el puerto, la contraseña y quién puede conectarse: <b>solo este servidor</b>, <b>red local y Tailscale</b> (recomendado) o <b>internet</b>, que exige cifrado y una contraseña fuerte.</li>" +
+      "<li>beto abre el firewall solo para esa opción. En el router no se abre nada.</li>",
+    "g.in.cmd": "<span class=\"d\">$</span> sudo beto install azuldb               <span class=\"d\"># instalar y configurar</span>\n" +
+      "<span class=\"d\">$</span> sudo azuldb sql                        <span class=\"d\"># consola SQL</span>\n" +
+      "<span class=\"d\">$</span> sudo azuldb update                     <span class=\"d\"># versión nueva de AzulDB, con copia de respaldo antes</span>\n" +
+      "<span class=\"d\">$</span> sudo azuldb config set db.access local <span class=\"d\"># también: private, public</span>\n" +
+      "<span class=\"d\">$</span> sudo beto install azuldb               <span class=\"d\"># otra vez: ajusta el firewall</span>\n" +
+      "<span class=\"d\">$</span> sudo beto remove azuldb                <span class=\"d\"># pregunta antes de borrar datos</span>",
+    "g.in.note": "Los parches de seguridad de PostgreSQL se instalan solos cada mañana y AzulDB se reinicia solo. AzulDB nunca se actualiza por su cuenta. <code>sudo beto remove azuldb</code> conserva los datos salvo que confirmes escribiendo <code>delete</code>, y quita solo lo que agregó <code>beto install</code>.",
     "g.up.h": "Actualizaciones",
     "g.up": "Los parches de seguridad de Debian se instalan automáticamente cada día. El resto de las actualizaciones, incluidas las versiones nuevas de BetoOS y de <code>beto</code>, se aplican con el comando de actualización estándar. Cuando <code>beto status</code> indique <b>Reboot required</b>, reinicia en un momento conveniente.",
     "g.up.cmd": "<span class=\"d\">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade\n<span class=\"d\">$</span> sudo reboot          <span class=\"d\"># solo cuando beto status lo solicite</span>",
@@ -211,11 +223,17 @@
     "hist.k": "// historial de versiones",
     "hist.h": "Historial de versiones",
     "hist.d": "14 de diciembre de 2026",
+    "hist.d15": "15 de diciembre de 2026",
     "hist.latest": "Más reciente",
     "hist.upd": "Solo actualización",
     "hist.first": "Primera beta pública",
     "hist.iso": "ISO más reciente",
     "hist.notes": "Notas de la versión e ISO",
+    "hist.r120": "<li><code>sudo beto install azuldb</code>: instala la base de datos AzulDB (PostgreSQL 19) desde su propio repositorio firmado, la configura y abre el firewall solo para el acceso que elijas: este servidor, red local y Tailscale, o internet.</li>" +
+      "<li><code>sudo beto remove azuldb</code>: la quita, pregunta antes de borrar datos y quita solo lo que agregó <code>beto install</code>.</li>" +
+      "<li>Los parches de seguridad de PostgreSQL se instalan solos; AzulDB solo se actualiza cuando ejecutas <code>sudo azuldb update</code>.</li>" +
+      "<li><code>beto ports</code> muestra el servidor de AzulDB por su nombre.</li>" +
+      "<li>Se distribuye solo mediante <code>apt</code>. Un servidor instalado con la ISO 1.1.0-beta.1 la recibe con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.r112": "<li><code>beto learn</code>: una hoja corta por tema (archivos, software, servicios, red, disco y usuarios) con los comandos que importan y datos reales del servidor.</li>" +
       "<li><code>beto learn tour</code>: un recorrido guiado de Linux en 22 pasos. Cada paso explica un comando, tú lo escribes y beto lo revisa antes de ejecutarlo. Se puede pausar y continuar después.</li>" +
       "<li>La pantalla de inicio de sesión sugiere <code>beto learn</code> hasta que se ejecuta <code>beto setup</code>.</li>" +

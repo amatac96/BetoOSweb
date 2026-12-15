@@ -18,7 +18,7 @@
 <body>
 <div class="bootlog" aria-hidden="true"></div>
 
-<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.1.0-beta.2). Test it on a spare computer or in a virtual machine before relying on it.</div>
+<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.2.0-beta.1). Test it on a spare computer or in a virtual machine before relying on it.</div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
@@ -75,7 +75,18 @@
     <h2 data-i18n="hist.h">Release history</h2>
 
     <article class="release">
-      <header><h3>1.1.0-beta.2</h3><span class="rdate" data-i18n="hist.d">December 14, 2026</span><span class="rtag" data-i18n="hist.latest">Latest</span></header>
+      <header><h3>1.2.0-beta.1</h3><span class="rdate" data-i18n="hist.d15">December 15, 2026</span><span class="rtag" data-i18n="hist.latest">Latest</span></header>
+      <ul data-i18n="hist.r120">
+        <li><code>sudo beto install azuldb</code>: installs the AzulDB database (PostgreSQL 19) from its own signed repository, sets it up and opens the firewall only for the access you choose: this server, home network and Tailscale, or the internet.</li>
+        <li><code>sudo beto remove azuldb</code>: removes it, asks before deleting any data and removes only what <code>beto install</code> added.</li>
+        <li>PostgreSQL security patches install automatically; AzulDB itself is updated only when you run <code>sudo azuldb update</code>.</li>
+        <li><code>beto ports</code> shows the AzulDB server by name.</li>
+        <li>Distributed through <code>apt</code> only. A server installed from the 1.1.0-beta.1 ISO receives it with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>
+      </ul>
+    </article>
+
+    <article class="release">
+      <header><h3>1.1.0-beta.2</h3><span class="rdate" data-i18n="hist.d">December 14, 2026</span><span class="rtag muted" data-i18n="hist.upd">Update only</span></header>
       <ul data-i18n="hist.r112">
         <li><code>beto learn</code>: a short sheet for each topic (files, software, services, network, disk and users) with the commands that matter and real data from the server.</li>
         <li><code>beto learn tour</code>: a guided tour of Linux in 22 steps. Each step explains one command, you type it and beto checks it before running it. It can be paused and continued later.</li>
@@ -130,6 +141,6 @@
 </footer>
 
 <script src="bootlog.js?v=2"></script>
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 </body>
 </html>

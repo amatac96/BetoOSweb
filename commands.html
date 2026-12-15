@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The beto command · BetoOS</title>
-  <meta name="description" content="How to use the beto command: status, setup, hardware, ports, phone alerts, backups, learning Linux and updates.">
+  <meta name="description" content="How to use the beto command: status, setup, hardware, ports, phone alerts, backups, learning Linux, optional software and updates.">
   <meta name="es-title" content="El comando beto · BetoOS">
-  <meta name="es-description" content="Cómo usar el comando beto: estado, configuración, hardware, puertos, avisos al celular, respaldos, aprender Linux y actualizaciones.">
+  <meta name="es-description" content="Cómo usar el comando beto: estado, configuración, hardware, puertos, avisos al celular, respaldos, aprender Linux, software opcional y actualizaciones.">
   <meta property="og:title" content="The beto command · BetoOS">
   <meta property="og:description" content="Full Debian. Light footprint. Built for homelabs.">
   <meta name="theme-color" content="#0d1117">
@@ -44,7 +44,7 @@
     <h1 data-i18n="guide.h">The beto command</h1>
     <p class="sub" data-i18n="guide.sub"><code>beto</code> is the BetoOS administration command. It covers tasks that standard Linux commands do not solve in a single step; everything else is done with the usual Debian tools. Run <code>beto help</code> on the server for a summary.</p>
     <nav class="use-index">
-      <a href="#status">status</a><a href="#setup">setup</a><a href="#hardware">hardware</a><a href="#ports">ports</a><a href="#notify">notify</a><a href="#backup">backup</a><a href="#learn">learn</a><a href="#update" data-i18n="guide.idx.upd">updates</a><a href="#tailscale">Tailscale</a>
+      <a href="#status">status</a><a href="#setup">setup</a><a href="#hardware">hardware</a><a href="#ports">ports</a><a href="#notify">notify</a><a href="#backup">backup</a><a href="#learn">learn</a><a href="#install">install</a><a href="#update" data-i18n="guide.idx.upd">updates</a><a href="#tailscale">Tailscale</a>
     </nav>
   </div>
 </section>
@@ -203,6 +203,25 @@ fi
       </div>
     </div>
 
+    <div class="use stack" id="install">
+      <div>
+        <h3 data-i18n="g.in.h">Optional software: <code>beto install</code></h3>
+        <p data-i18n="g.in">BetoOS includes nothing beyond the base system. Optional software is added with one command and removed just as easily. Today it offers <b>AzulDB</b>, a database based on PostgreSQL 19, distributed separately from BetoOS.</p>
+        <ol class="steps" data-i18n="g.in.steps">
+          <li>Run <code>sudo beto install azuldb</code>. It adds the PostgreSQL and AzulDB repositories, with keys that ship inside BetoOS, and installs AzulDB.</li>
+          <li>AzulDB asks for the language (English or Spanish), the port, the password and who can connect: <b>this server only</b>, <b>home network and Tailscale</b> (recommended) or <b>the internet</b>, which requires encryption and a strong password.</li>
+          <li>beto opens the firewall only for that choice. Nothing is opened on the router.</li>
+        </ol>
+<pre class="cmd" data-i18n="g.in.cmd"><span class="d">$</span> sudo beto install azuldb               <span class="d"># install and set up</span>
+<span class="d">$</span> sudo azuldb sql                        <span class="d"># SQL console</span>
+<span class="d">$</span> sudo azuldb update                     <span class="d"># new AzulDB version, with a backup copy first</span>
+<span class="d">$</span> sudo azuldb config set db.access local <span class="d"># also: private, public</span>
+<span class="d">$</span> sudo beto install azuldb               <span class="d"># again: updates the firewall</span>
+<span class="d">$</span> sudo beto remove azuldb                <span class="d"># asks before deleting data</span></pre>
+        <p data-i18n="g.in.note">PostgreSQL security patches install automatically each morning and AzulDB restarts by itself. AzulDB never updates on its own. <code>sudo beto remove azuldb</code> keeps the data unless you confirm by typing <code>delete</code>, and it removes only what <code>beto install</code> added.</p>
+      </div>
+    </div>
+
     <div class="use" id="update">
       <div>
         <h3 data-i18n="g.up.h">Updates</h3>
@@ -234,6 +253,6 @@ sudo tailscale up</pre>
 </footer>
 
 <script src="bootlog.js?v=2"></script>
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 </body>
 </html>
