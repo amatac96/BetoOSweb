@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AzulDB on BetoOS · BetoOS</title>
+  <meta name="description" content="AzulDB is an optional PostgreSQL database server for BetoOS. One command installs it, sets it up and opens the firewall only for the networks you choose.">
+  <meta name="es-title" content="AzulDB en BetoOS · BetoOS">
+  <meta name="es-description" content="AzulDB es un servidor de base de datos PostgreSQL opcional para BetoOS. Un comando lo instala, lo configura y abre el firewall solo para las redes que elijas.">
+  <meta property="og:title" content="AzulDB on BetoOS · BetoOS">
+  <meta property="og:description" content="PostgreSQL, ready to use. One command on BetoOS.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div class="bootlog" aria-hidden="true"></div>
+
+<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.2.0-beta.1). Test it on a spare computer or in a virtual machine before relying on it.</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="g">beto@os</span>:<span class="b">~</span>$</a>
+    <nav class="nav">
+      <a href="index.html" data-i18n="nav.home">Overview</a>
+      <a href="commands.html" data-i18n="nav.guide">beto command</a>
+      <a href="install.html" data-i18n="nav.install">Install</a>
+      <a href="azuldb.html" aria-current="page" data-i18n="nav.azuldb">AzulDB</a>
+      <a class="cta" href="download.html" data-i18n="nav.download">Download</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="subpage">
+
+<section class="hero az-hero">
+  <div class="wrap">
+    <img src="img/azuldb/azuldb-logo-on-dark.svg" alt="AzulDB">
+    <p class="kicker" data-i18n="az.k">// optional software</p>
+    <h1 data-i18n="az.h">AzulDB on BetoOS</h1>
+    <p class="lead" data-i18n="az.lead">A PostgreSQL database server, ready to use. AzulDB is not part of the BetoOS image: you install it with one command only if you need a database.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#install" data-i18n="az.b1">Install it</a>
+      <a class="btn" href="https://amatac96.github.io/AzulDBweb/" data-i18n="az.b2">AzulDB website</a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="kicker" data-i18n="az.why.k">// why on BetoOS</p>
+    <h2 data-i18n="az.why.h">Where AzulDB works best</h2>
+    <p class="sub" data-i18n="az.why.sub">AzulDB runs on several systems, but on BetoOS the operating system takes care of the parts around the database: repositories, firewall, updates and removal.</p>
+    <div class="grid">
+      <div class="card az">
+        <h3 data-i18n="az.c1h">One command</h3>
+        <p data-i18n="az.c1"><code>sudo beto install azuldb</code> adds the signed PostgreSQL and AzulDB repositories, installs PostgreSQL 19 and AzulDB, and asks three questions: language, who can connect and a password.</p>
+      </div>
+      <div class="card az">
+        <h3 data-i18n="az.c2h">Firewall handled</h3>
+        <p data-i18n="az.c2">BetoOS opens the database port only for the networks you chose: this server, your home network and Tailscale, or the internet. <code>beto ports</code> lists it by name.</p>
+      </div>
+      <div class="card az">
+        <h3 data-i18n="az.c3h">Safe updates</h3>
+        <p data-i18n="az.c3">PostgreSQL security patches install automatically with the Debian updates. AzulDB itself only updates when you run <code>sudo azuldb update</code>, which makes a backup first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="kicker" data-i18n="az.sc.k">// screens</p>
+    <h2 data-i18n="az.sc.h">Installing and using it</h2>
+    <p class="sub" data-i18n="az.sc.sub">Requires BetoOS 1.2 or later. On an older version, update first with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</p>
+
+    <div class="shots">
+      <div class="term wide">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto install azuldb</span></div>
+<pre>alberto@betoos:~$ sudo beto install azuldb
+
+<span class="g">==></span> <span class="w">Adding the PostgreSQL and AzulDB package repositories</span>
+  <span class="g">✓</span> PostgreSQL (apt.postgresql.org)
+  <span class="g">✓</span> AzulDB (https://amatac96.github.io/azuldb-apt)
+
+<span class="g">==></span> <span class="w">Updating the package lists</span>
+
+<span class="g">==></span> <span class="w">Installing AzulDB</span>
+<span class="d">  ...</span>
+
+<span class="g">==></span> <span class="w">Setting up AzulDB: language, password, port and who can connect</span>
+Language / Idioma:
+  1) English
+  2) Español
+Option [1]: 1
+<span class="b">     ▄▄██████████▄▄       █████╗ ███████╗██╗   ██╗██╗     ██████╗ ██████╗
+   ▄████████████████▄    ██╔══██╗╚══███╔╝██║   ██║██║     ██╔══██╗██╔══██╗
+  ▄██▀██▀▀▀██▀▀▀██▀██▄   ███████║  ███╔╝ ██║   ██║██║     ██║  ██║██████╔╝
+  ██████▀▀▀▀▀▀▀▀██████   ██╔══██║ ███╔╝  ██║   ██║██║     ██║  ██║██╔══██╗
+  █████████▀▀█████████   ██║  ██║███████╗╚██████╔╝███████╗██████╔╝██████╔╝
+  ▀███▀██████████▀███▀   ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝╚═════╝ ╚═════╝
+     ████▄▄▄▄▄▄████
+     █▀██████████▀█      </span>PostgreSQL 19.0 · AzulDB 2.0.0<span class="b">
+     ████▄▄▄▄▄▄████      </span>PostgreSQL, ready to use<span class="b">
+     ▀▀██████████▀▀</span>
+<span class="w">Welcome to AzulDB 2.0.0</span>
+Database port [5433]:
+Where should the database be accessible from?
+  1) This computer only
+  2) Local network and VPN (Tailscale, WireGuard...) — recommended
+  3) Internet (public)
+Option [2]:
+Connections will be accepted from these networks: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fd7a:115c:a1e0::/48.
+Password for the azul user:
+Confirm password:
+
+<span class="g">AzulDB is set up.</span>
+  Data folder:   /var/lib/azuldb
+  Database:      port 5433, local network and VPN (Tailscale)
+  Superuser:     azul
+AzulDB is running and starts with the computer (service azuldb).
+
+<span class="g">==></span> <span class="w">Firewall</span>
+  <span class="g">✓</span> Firewall: port 5433 open for home networks and Tailscale only.
+
+  <span class="g">✓</span> AzulDB 2.0.0 is installed and starts with the server.
+
+  SQL console:        sudo azuldb sql
+  Status:             azuldb status   ·   logs: journalctl -u azuldb
+  Update AzulDB:      sudo azuldb update   (never automatic; PostgreSQL patches are)
+  Remove:             sudo beto remove azuldb</pre>
+      </div>
+
+      <div class="term wide">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>azuldb status</span></div>
+<pre>alberto@betoos:~$ azuldb status
+
+<span class="b">AzulDB 2.0.0</span> (PostgreSQL 19.0)
+  Data folder:   /var/lib/azuldb
+  Database:      port 5433, local network and VPN (Tailscale)
+  <span class="g">✓ Running and accepting connections</span>
+
+alberto@betoos:~$ </pre>
+      </div>
+
+      <div class="term wide">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>sudo beto ports</span></div>
+<pre>alberto@betoos:~$ sudo beto ports
+
+<span class="w">  PORT    PROTO PROGRAM          LISTENS ON          FROM HOME NETWORK        FROM TAILSCALE</span>
+  22      tcp   sshd             all networks        <span class="g">open</span>                     <span class="g">yes</span>
+  <span class="b">5433</span>    tcp   <span class="b">AzulDB</span>           all networks        <span class="g">open</span> <span class="d">(from 10.0.0.0/8)</span>  <span class="g">yes</span>
+  41641   udp   tailscaled       all networks        <span class="d">blocked</span>                  <span class="g">yes</span>
+
+alberto@betoos:~$ sudo azuldb sql
+azul=# SELECT 1 + 1 AS answer;
+ answer
+--------
+      2
+(1 row)</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <p class="kicker" data-i18n="az.ac.k">// who can connect</p>
+    <h2 data-i18n="az.ac.h">Three access levels</h2>
+    <div class="table-wrap">
+    <table class="mini" data-i18n="az.ac.table">
+      <tr><th>Option</th><th>Who can connect</th><th>What BetoOS opens in the firewall</th></tr>
+      <tr><td>This computer only</td><td>Programs running on the server itself</td><td>Nothing</td></tr>
+      <tr><td class="yes">Local network and VPN (recommended)</td><td>Home networks and devices on your Tailscale network</td><td>Port 5433 for private networks and Tailscale only</td></tr>
+      <tr><td>Internet</td><td>Anyone, with encrypted connections and a strong password</td><td>Port 5433 for everyone; your router still needs a port forward</td></tr>
+    </table>
+    </div>
+    <p class="caption" style="margin-top:12px" data-i18n="az.ac.cap">To change it later: <code>sudo azuldb config set db.access local</code> (or <code>private</code>, <code>public</code>), then <code>sudo beto install azuldb</code> to update the firewall.</p>
+  </div>
+</section>
+
+<section id="daily">
+  <div class="wrap">
+    <p class="kicker" data-i18n="az.d.k">// day to day</p>
+    <h2 data-i18n="az.d.h">Backups, updates and removal</h2>
+    <div class="term">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-i18n="az.d.t">common commands</span></div>
+<pre><span class="d" data-i18n="az.d.c1"># copy of every database, while AzulDB keeps running</span>
+sudo azuldb backup --to /mnt/backups
+
+<span class="d" data-i18n="az.d.c2"># bring a backup back</span>
+sudo azuldb restore /mnt/backups/&lt;file&gt;.sql.gz
+
+<span class="d" data-i18n="az.d.c3"># new AzulDB version (a backup is made first)</span>
+sudo azuldb update
+
+<span class="d" data-i18n="az.d.c4"># remove AzulDB; you choose whether to keep the data</span>
+sudo beto remove azuldb</pre>
+    </div>
+  </div>
+</section>
+
+<section id="other">
+  <div class="wrap">
+    <p class="kicker" data-i18n="az.o.k">// other systems</p>
+    <h2 data-i18n="az.o.h">Not using BetoOS?</h2>
+    <p class="sub" data-i18n="az.o.sub">AzulDB is its own product and is not tied to BetoOS. Without BetoOS, the steps that <code>beto</code> automates are done by hand.</p>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="az.o1h">Debian 13</h3>
+        <p data-i18n="az.o1">Add the repository and install the package as described in <a href="https://amatac96.github.io/azuldb-apt/">azuldb-apt</a>. Firewall rules are up to you.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="az.o2h">Windows</h3>
+        <p data-i18n="az.o2">An installer is available on the <a href="https://amatac96.github.io/AzulDBweb/">AzulDB website</a>.</p>
+      </div>
+      <div class="card">
+        <h3><span data-i18n="az.o3h">macOS</span><span class="badge-soon" data-i18n="az.soon">coming soon</span></h3>
+        <p data-i18n="az.o3">In development. Follow the <a href="https://amatac96.github.io/AzulDBweb/">AzulDB website</a> for news.</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:12px" data-i18n="az.lic">AzulDB is developed by the author of BetoOS but distributed separately: it is not included in the BetoOS image and is not covered by the BetoOS GPL license. PostgreSQL is distributed under the PostgreSQL License.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot.1">BetoOS is developed by <a href="https://amatac96.github.io/">amatac96 (Alberto)</a>. Questions and bug reports: <a href="https://github.com/amatac96/BetoOSweb/issues">GitHub issues</a> or Discord: <b>@amatac96</b>.</p>
+    <p data-i18n="foot.2">BetoOS is built on Debian but is not affiliated with or endorsed by the Debian Project. Debian is a registered trademark of Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="bootlog.js?v=2"></script>
+<script src="i18n.js?v=9"></script>
+</body>
+</html>

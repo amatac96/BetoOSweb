@@ -275,3 +275,14 @@ main.subpage section.guide { padding-top: 8px; }
 .beto-cmd p { color: var(--dim); font-size: .95rem; margin-bottom: 16px; }
 .beto-cmd pre.cmd { margin: 0; }
 @media (max-width: 860px) { .beto-cmd { grid-template-columns: 1fr; } }
+
+/* AzulDB (optional software) */
+.az-hero img { height: 76px; width: auto; margin: 0 auto 18px; display: block; }
+.az-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
+.az-split .term { margin: 0; }
+.az-brand { height: 44px; width: auto; margin-bottom: 14px; display: block; }
+.az-box { border: 1px solid var(--line); border-left: 3px solid var(--blue); background: var(--panel); border-radius: 10px; padding: 26px; }
+.az-box .btn { margin: 6px 8px 0 0; }
+.badge-soon { display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); margin-left: 6px; vertical-align: middle; }
+.card.az h3 { color: var(--blue); }
+@media (max-width: 860px) { .az-split { grid-template-columns: 1fr; } }
