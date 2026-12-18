@@ -418,3 +418,4 @@ section.big.tight-top { padding-top: 24px; }
 .az-also { font-size: .92rem; margin: -6px 0 22px; }
 .window.glow-blue { background: #0C0C0C; }
 .gallery .native .window { display: inline-block; max-width: 100%; } .gallery .native img { width: auto; max-width: 100%; } .gallery .native figcaption { display: block; }
+.window.console img { padding: 14px 16px 10px; box-sizing: border-box; }

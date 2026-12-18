@@ -4,7 +4,7 @@
 (function () {
   var ES = {
     // Shared
-    "strip": "BetoOS está en <strong>beta pública</strong> (1.3.0-beta.2). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
+    "strip": "BetoOS está en <strong>beta pública</strong> (1.3.0-beta.3). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
     "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "nav.azuldb": "AzulDB",
     "az.k": "// software opcional",
@@ -55,7 +55,7 @@
     "lic.h": "Licencia y código fuente",
     "lic.p1": "Los componentes de BetoOS (el comando <code>beto</code>, el paquete <code>betoos-base</code> y la configuración de construcción) se publican bajo la <a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">Licencia Pública General de GNU v3.0</a>. Puedes usarlos, estudiarlos, compartirlos y modificarlos.",
     "lic.p2": "La ISO también contiene paquetes de Debian, cada uno con su propia licencia de software libre (GPL, LGPL, MIT, BSD y otras). Sus licencias se encuentran en <code>/usr/share/doc/*/copyright</code> en cualquier sistema instalado.",
-    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.2/betoos-1.3.0-beta.2-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
+    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.3/betoos-1.3.0-beta.3-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
     "lic.p4": "Se ofrece “tal cual”, sin garantía de ningún tipo. Consulta la licencia para más detalles.",
 
     // Guide
@@ -168,18 +168,18 @@
     "inst.c1h": "Requisitos",
     "inst.c1": "<li>Una computadora Intel o AMD (amd64) que arranque en modo UEFI</li><li>2 GB de RAM o más (se recomiendan 8 GB)</li><li>Un disco de 20 GB o más, que será borrado</li><li>Conexión de red por cable con acceso a internet durante la instalación</li><li>Una memoria USB de 2 GB o más, que también será borrada</li>",
     "inst.c2h": "Probado en",
-    "inst.c2": "<li>Dell OptiPlex 3060 (Intel Core i3 de 8.ª generación, 8 GB, SSD SATA)</li><li>QEMU/KVM con UEFI y Secure Boot activado</li><li>VirtualBox 7.2 con “Habilitar EFI” activado en la configuración de la máquina virtual</li>",
+    "inst.c2": "<li>Dell OptiPlex 3060 (Intel Core i3 de 8.ª generación, 8 GB, SSD SATA)</li><li>Laptop ASUS TUF Gaming F15 FX506HC (Intel Core i5 de 11.ª generación, 24 GB, SSD NVMe, wifi MediaTek, NVIDIA RTX 3050), instalada por wifi y con BetoOS Desktop</li><li>QEMU/KVM con UEFI y Secure Boot activado</li><li>VirtualBox 7.2 con “Habilitar EFI” activado en la configuración de la máquina virtual</li>",
     "inst.s1h": "1. Descarga y verifica la ISO",
-    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.3.0-beta.2-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
+    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.3.0-beta.3-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
     "inst.s2h": "2. Grábala en una memoria USB con Rufus (Windows)",
     "inst.s2": "<li>Descarga <a href=\"https://rufus.ie/\">Rufus</a>, ábrelo y conecta la memoria USB.</li>" +
       "<li><b>Dispositivo</b>: selecciona la memoria USB. Confirma que sea la correcta, porque se borrará todo su contenido.</li>" +
-      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.3.0-beta.2-amd64.hybrid.iso</code>.</li>" +
+      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.3.0-beta.3-amd64.hybrid.iso</code>.</li>" +
       "<li>Deja las demás opciones como las configura Rufus. En modo DD no se usan el esquema de partición, el sistema de destino ni el sistema de archivos.</li>" +
       "<li>Haz clic en <b>EMPEZAR</b>. Rufus mostrará el aviso <i>“Se ha detectado una imagen ISOHybrid”</i>. Selecciona <b>Escribir en modo Imagen DD</b> y haz clic en <b>OK</b>.</li>" +
       "<li>Confirma el aviso de que se borrarán todos los datos de la memoria USB y espera a que la barra de estado indique <b>PREPARADO</b>.</li>" +
       "<li>Si después Windows pide formatear la memoria USB, haz clic en <b>Cancelar</b>. Es lo esperado, ya que Windows no puede leer el sistema de archivos de Linux de la memoria.</li>",
-    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.3.0-beta.2-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
+    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.3.0-beta.3-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
     "inst.s3h": "3. Prepara la computadora",
     "inst.s3": "<li>Entra a la configuración de la BIOS/UEFI (en equipos Dell, presiona <b>F2</b> al encender).</li>" +
       "<li>Configura <b>SATA Operation</b> en <b>AHCI</b> en lugar de RAID; de lo contrario, el instalador no detecta el disco.</li>" +
@@ -263,8 +263,8 @@
     "u.c3h": "Aprender Linux",
     "u.c4h": "Equipos viejos",
     "c.k": "// comparación",
-    "c.table": "<tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr><tr><td>Preguntas del instalador</td><td>5</td><td>Muchas</td><td>Varias</td></tr><tr><td>SSH en el primer arranque</td><td class=\"yes\">Sí</td><td>Opcional</td><td>Opcional</td></tr><tr><td>Firewall</td><td class=\"yes\">Activo con una pregunta</td><td class=\"no\">No instalado</td><td>Instalado, apagado</td></tr><tr><td>Parches de seguridad automáticos</td><td class=\"yes\">Sí</td><td class=\"no\">No</td><td class=\"yes\">Sí</td></tr><tr><td>Respaldos y alertas al celular</td><td class=\"yes\">Incluidos</td><td class=\"no\">Herramientas aparte</td><td class=\"no\">Herramientas aparte</td></tr><tr><td>Escritorio</td><td class=\"yes\">Opcional, un comando para poner o quitar</td><td>Se elige al instalar</td><td class=\"no\">Instalación aparte</td></tr><tr><td>Snap y cloud-init</td><td class=\"no\">No</td><td class=\"no\">No</td><td>Sí</td></tr><tr><td>Hardware probado</td><td>Una PC y máquinas virtuales</td><td class=\"yes\">Muy amplio</td><td class=\"yes\">Muy amplio</td></tr>",
-    "cta.dl": "Descargar 1.3.0-beta.2",
+    "c.table": "<tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr><tr><td>Preguntas del instalador</td><td>5</td><td>Muchas</td><td>Varias</td></tr><tr><td>SSH en el primer arranque</td><td class=\"yes\">Sí</td><td>Opcional</td><td>Opcional</td></tr><tr><td>Firewall</td><td class=\"yes\">Activo con una pregunta</td><td class=\"no\">No instalado</td><td>Instalado, apagado</td></tr><tr><td>Parches de seguridad automáticos</td><td class=\"yes\">Sí</td><td class=\"no\">No</td><td class=\"yes\">Sí</td></tr><tr><td>Respaldos y alertas al celular</td><td class=\"yes\">Incluidos</td><td class=\"no\">Herramientas aparte</td><td class=\"no\">Herramientas aparte</td></tr><tr><td>Escritorio</td><td class=\"yes\">Opcional, un comando para poner o quitar</td><td>Se elige al instalar</td><td class=\"no\">Instalación aparte</td></tr><tr><td>Snap y cloud-init</td><td class=\"no\">No</td><td class=\"no\">No</td><td>Sí</td></tr><tr><td>Hardware probado</td><td>Una PC de escritorio, una laptop y máquinas virtuales</td><td class=\"yes\">Muy amplio</td><td class=\"yes\">Muy amplio</td></tr>",
+    "cta.dl": "Descargar 1.3.0-beta.3",
     "cta.guide": "Guía de instalación",
     "foot.lic": "Licencia y código fuente",
     "foot.rel": "Todas las versiones",
@@ -285,6 +285,7 @@
     "dk.c.cmds": "<div><code>beto desktop</code><span>Muestra el aspecto actual</span></div><div><code>beto desktop layout dock</code><span>Un dock flotante (o <code>bar</code>, la de fábrica)</span></div><div><code>beto desktop effects solid</code><span>Barra y dock sólidos (o <code>transparent</code>)</span></div><div><code>beto desktop accent blue</code><span>Verde, azul, ámbar o morado</span></div>",
     "dk.r.k": "// de vuelta a la consola",
     "dk.r.shot": "Después de quitarlo: otra vez la consola",
+    "hist.r132": "<li>El escritorio muestra el logo de BetoOS en Configuración, en Sistema y Acerca de. <code>sudo beto remove desktop</code> devuelve el logo de Debian.</li><li>El escritorio incluye el servicio de firmware: Seguridad del dispositivo funciona en Configuración y Software puede ofrecer actualizaciones de firmware de la computadora.</li><li>Probado en una laptop ASUS TUF Gaming F15, instalada por wifi y con BetoOS Desktop.</li><li>ISO nuevo. Una computadora que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.r131": "<li><code>sudo beto install desktop</code> ahora también pasa al escritorio la red wifi elegida en el instalador, así la computadora se reconecta sola después de reiniciar. Antes sólo se pasaban las redes agregadas con <code>beto wifi</code>.</li><li><code>sudo beto remove desktop</code> deja esa red exactamente como la dejó el instalador.</li><li>ISO nuevo. Una computadora que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.r130": "<li><code>sudo beto install desktop</code>: un escritorio GNOME opcional con el estilo de BetoOS, Firefox, Archivos, Software con Flathub y la app de BetoOS. Wifi, Bluetooth, sonido, impresoras y memorias USB funcionan desde el escritorio. <a href=\"desktop.html\">Más sobre el escritorio</a>.</li><li><code>sudo beto remove desktop</code>: quita todo lo que instaló el escritorio y deja el servidor exactamente como estaba, red incluida. Se niega a ejecutarse desde dentro del escritorio.</li><li><code>beto desktop</code>: barra o dock, sólido o transparente, y el color de acento, desde la consola.</li><li><code>beto status</code> cuenta las actualizaciones igual que <code>apt list --upgradable</code>.</li><li>ISO nuevo. Un servidor que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     // Professional copy (rev 2)
@@ -356,7 +357,7 @@
     "dk.r.h": "Quítalo sin dejar rastro",
     "dk.r.p": "Antes de instalar, BetoOS guarda una foto de tu servidor. Al quitar el escritorio lo restaura con exactitud: los mismos paquetes, la misma configuración de red y el inicio de sesión en consola.",
     "dk.r.list": "<li>beto, los respaldos y AzulDB siguen activos</li><li>SSH y Tailscale quedan intactos</li><li>El wifi vuelve a <code>beto wifi</code></li><li>Protegido contra quitarlo desde el escritorio</li>",
-    "dk.hw": "<b>Hardware.</b> BetoOS Desktop se probó en máquinas virtuales, incluyendo wifi, Bluetooth, sonido, memorias USB e impresoras. Las pruebas en laptops con gráficos híbridos están en curso. Requiere BetoOS 1.3 o posterior: actualiza con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.",
+    "dk.hw": "<b>Hardware.</b> BetoOS Desktop se probó en máquinas virtuales, incluyendo wifi, Bluetooth, sonido, memorias USB e impresoras, y funciona a diario en una laptop ASUS TUF Gaming F15 (Intel Core i5 de 11.ª generación, 24 GB, SSD NVMe, wifi MediaTek, NVIDIA RTX 3050 con gráficos híbridos). Las pruebas en más laptops continúan. Requiere BetoOS 1.3 o posterior: actualiza con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.",
     "az.lead": "Un servidor de base de datos PostgreSQL diseñado junto con BetoOS para trabajar como un solo sistema. BetoOS lo instala en minutos con un solo comando: <code>sudo beto install azuldb</code>.",
     "az.o.sub": "AzulDB también es un producto independiente. Funciona en otros sistemas, donde los pasos que <code>beto</code> automatiza se hacen a mano."
   };

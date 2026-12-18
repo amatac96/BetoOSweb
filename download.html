@@ -13,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <div class="bootlog" aria-hidden="true"></div>
 
-<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.3.0-beta.2). Test it on a spare computer or in a virtual machine before relying on it.</div>
+<div class="beta-strip" data-i18n="strip">BetoOS is in <strong>public beta</strong> (1.3.0-beta.3). Test it on a spare computer or in a virtual machine before relying on it.</div>
 
 <header class="topbar">
   <div class="wrap topbar-inner">
@@ -52,17 +52,17 @@
   <div class="wrap">
     <div class="download">
       <p class="kicker" data-i18n="dlp.latest">// latest version</p>
-      <h2>BetoOS 1.3.0-beta.2</h2>
+      <h2>BetoOS 1.3.0-beta.3</h2>
       <p class="d" data-i18n="dlp.date">Public beta · December 18, 2026</p>
       <div class="warn" data-i18n="dlp.warn"><strong>Beta release.</strong> BetoOS runs daily on real hardware, but it is still under testing. <strong>Installing erases the entire selected disk</strong> without an additional confirmation. Test it in a virtual machine or on a computer without important data.</div>
       <div class="actions" style="justify-content:flex-start">
-        <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.2/betoos-1.3.0-beta.2-amd64.hybrid.iso">↓ betoos-1.3.0-beta.2-amd64.hybrid.iso</a>
-        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/tag/v1.3.0-beta.2" data-i18n="dlp.notes">Release notes</a>
-        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.2/betoos-1.3.0-beta.2-amd64.packages.txt" data-i18n="dlp.pkgs">Package list</a>
+        <a class="btn primary" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.3/betoos-1.3.0-beta.3-amd64.hybrid.iso">↓ betoos-1.3.0-beta.3-amd64.hybrid.iso</a>
+        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/tag/v1.3.0-beta.3" data-i18n="dlp.notes">Release notes</a>
+        <a class="btn" href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.3/betoos-1.3.0-beta.3-amd64.packages.txt" data-i18n="dlp.pkgs">Package list</a>
       </div>
       <div class="hash mono">
         <span class="d">SHA-256</span>
-        <code id="sha">e43ca25e072158123431bfd9f5eae97d5672c9ae4985d38f42c8f0445eeb574d</code>
+        <code id="sha">93d8fb5a3d95d3eb945b5fdf8e2ecbbf58ddfbb0019ee08cfd2b3e4ae4a5ab91</code>
         <button class="copy" type="button" data-copy="sha" data-i18n="dlp.copy">copy</button>
       </div>
       <p class="d" style="margin-top:14px;font-size:.9rem" data-i18n="dlp.meta">1.1 GB · amd64 · Debian 13 base · Linux 6.12</p>
@@ -77,7 +77,18 @@
     <h2 data-i18n="hist.h">Release history</h2>
 
     <article class="release">
-      <header><h3>1.3.0-beta.2</h3><span class="rdate" data-i18n="hist.d18">December 18, 2026</span><span class="rtag" data-i18n="hist.latestiso">Latest, with ISO</span></header>
+      <header><h3>1.3.0-beta.3</h3><span class="rdate" data-i18n="hist.d18">December 18, 2026</span><span class="rtag" data-i18n="hist.latestiso">Latest, with ISO</span></header>
+      <ul data-i18n="hist.r132">
+        <li>The desktop shows the BetoOS logo in Settings, under System and About. <code>sudo beto remove desktop</code> gives the Debian logo back.</li>
+        <li>The desktop includes the firmware service: Device Security works in Settings and Software can offer firmware updates for the computer.</li>
+        <li>Tested on an ASUS TUF Gaming F15 laptop, installed over WiFi and running BetoOS Desktop.</li>
+        <li>New ISO. A computer already running BetoOS receives this version with <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>
+      </ul>
+      <p class="rlinks"><a href="https://github.com/amatac96/BetoOSweb/releases/tag/v1.3.0-beta.3" data-i18n="hist.notes">Release notes and ISO</a></p>
+    </article>
+
+    <article class="release">
+      <header><h3>1.3.0-beta.2</h3><span class="rdate" data-i18n="hist.d18">December 18, 2026</span><span class="rtag muted" data-i18n="hist.withiso">With ISO</span></header>
       <ul data-i18n="hist.r131">
         <li><code>sudo beto install desktop</code> now also moves the WiFi network chosen in the installer to the desktop, so the computer reconnects by itself after the restart. Before, only networks added with <code>beto wifi</code> were moved.</li>
         <li><code>sudo beto remove desktop</code> restores that network exactly as the installer left it.</li>
@@ -173,7 +184,7 @@
     <h2 data-i18n="lic.h">License and source code</h2>
     <p data-i18n="lic.p1">The BetoOS components (the <code>beto</code> tool, the <code>betoos-base</code> package and the build configuration) are released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0</a>. You may use, study, share and modify them.</p>
     <p data-i18n="lic.p2">The ISO also contains Debian packages, each under its own free software license (GPL, LGPL, MIT, BSD and others). Their licenses are available in <code>/usr/share/doc/*/copyright</code> on any installed system.</p>
-    <p data-i18n="lic.p3"><b>Source code.</b> The source of every Debian package in this release is available from <a href="https://sources.debian.org/">sources.debian.org</a> and <a href="https://snapshot.debian.org/">snapshot.debian.org</a>, using the exact versions in the <a href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.2/betoos-1.3.0-beta.2-amd64.packages.txt">package list</a>. For at least three years after this release, a copy of the complete corresponding source can also be requested by <a href="https://github.com/amatac96/BetoOSweb/issues">opening an issue</a>.</p>
+    <p data-i18n="lic.p3"><b>Source code.</b> The source of every Debian package in this release is available from <a href="https://sources.debian.org/">sources.debian.org</a> and <a href="https://snapshot.debian.org/">snapshot.debian.org</a>, using the exact versions in the <a href="https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.3/betoos-1.3.0-beta.3-amd64.packages.txt">package list</a>. For at least three years after this release, a copy of the complete corresponding source can also be requested by <a href="https://github.com/amatac96/BetoOSweb/issues">opening an issue</a>.</p>
     <p class="d" data-i18n="lic.p4">Provided “as is”, without warranty of any kind. See the license for details.</p>
   </div>
 </section>
@@ -188,6 +199,6 @@
 </footer>
 
 <script src="bootlog.js?v=2"></script>
-<script src="i18n.js?v=13"></script>
+<script src="i18n.js?v=14"></script>
 </body>
 </html>
