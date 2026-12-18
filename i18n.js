@@ -4,7 +4,7 @@
 (function () {
   var ES = {
     // Shared
-    "strip": "BetoOS está en <strong>beta pública</strong> (1.2.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
+    "strip": "BetoOS está en <strong>beta pública</strong> (1.2.0-beta.2). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
     "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "nav.azuldb": "AzulDB",
     "iaz.k": "// opcional: una base de datos",
@@ -86,7 +86,7 @@
     "in.h": "Qué se instala",
     "in.sub": "El sistema consta de unos 300 paquetes. Los siguientes se eligieron de forma deliberada; el resto son sus dependencias. La lista completa se publica con cada versión.",
     "in.c1h": "Arranque y hardware",
-    "in.c1": "<li>Linux 6.12 (kernel de Debian 13)</li><li>shim y GRUB firmados para Secure Boot</li><li>Microcódigo de Intel y firmware de red Realtek</li><li>systemd, LVM</li>",
+    "in.c1": "<li>Linux 6.12 (kernel de Debian 13)</li><li>shim y GRUB firmados para Secure Boot</li><li>Microcódigo de Intel y firmware para tarjetas de red por cable y wifi</li><li>systemd, LVM</li>",
     "in.c2h": "Acceso remoto y seguridad",
     "in.c2": "<li>Servidor OpenSSH</li><li>sudo</li><li>Firewall ufw, con SSH siempre permitido</li><li>Actualizaciones de seguridad de Debian automáticas</li><li>Avisos al celular y respaldos, desactivados hasta que los habilites</li>",
     "in.c3h": "Herramientas de administración",
@@ -124,7 +124,7 @@
     "lic.h": "Licencia y código fuente",
     "lic.p1": "Los componentes de BetoOS (el comando <code>beto</code>, el paquete <code>betoos-base</code> y la configuración de construcción) se publican bajo la <a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">Licencia Pública General de GNU v3.0</a>. Puedes usarlos, estudiarlos, compartirlos y modificarlos.",
     "lic.p2": "La ISO también contiene paquetes de Debian, cada uno con su propia licencia de software libre (GPL, LGPL, MIT, BSD y otras). Sus licencias se encuentran en <code>/usr/share/doc/*/copyright</code> en cualquier sistema instalado.",
-    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.1.0-beta.1/betoos-1.1.0-beta.1-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
+    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.2.0-beta.2/betoos-1.2.0-beta.2-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
     "lic.p4": "Se ofrece “tal cual”, sin garantía de ningún tipo. Consulta la licencia para más detalles.",
 
     // Guide
@@ -133,10 +133,18 @@
     "guide.sub": "<code>beto</code> es el comando de administración de BetoOS. Resuelve tareas que los comandos estándar de Linux no cubren en un solo paso; todo lo demás se hace con las herramientas habituales de Debian. Ejecuta <code>beto help</code> en el servidor para ver un resumen.",
     "guide.idx.upd": "actualizaciones",
     "g.st.h": "Resumen del servidor: <code>beto status</code>",
-    "g.st": "Se muestra automáticamente en cada inicio de sesión. Informa la dirección IP, la dirección de Tailscale si está instalado, la temperatura del CPU, la memoria, el uso del disco, la salud del disco (SMART), el último respaldo, el estado del firewall y las actualizaciones pendientes. También indica cuándo una actualización requiere reiniciar.",
+    "g.st": "Se muestra automáticamente en cada inicio de sesión. Informa la dirección IP (indica cable o wifi cuando hay ambos), la red wifi, la dirección de Tailscale y AzulDB si están instalados, la temperatura del CPU, la memoria, el uso del disco, la salud del disco (SMART), el último respaldo, el estado del firewall y las actualizaciones pendientes. También indica cuándo una actualización requiere reiniciar.",
     "g.st.cmd": "<span class=\"d\">$</span> beto status\n<span class=\"d\">$</span> sudo beto status    <span class=\"d\"># además vuelve a revisar la salud del disco</span>",
     "g.su.h": "Configuración inicial: <code>sudo beto setup</code>",
-    "g.su": "Ejecútalo una vez después de instalar; puede repetirse en cualquier momento. Configura la zona horaria, muestra las direcciones IP y MAC para reservarlas en el router, ofrece activar el firewall y, de forma opcional, configura los avisos al celular y los respaldos. <b>Ambos permanecen desactivados si aceptas las opciones predeterminadas.</b>",
+    "g.su": "Ejecútalo una vez después de instalar; puede repetirse en cualquier momento. Configura la zona horaria, ofrece conectarse a una red wifi si no hay cable, muestra las direcciones IP y MAC de cada conexión para reservarlas en el router, ofrece activar el firewall y, de forma opcional, configura los avisos al celular y los respaldos. <b>Ambos permanecen desactivados si aceptas las opciones predeterminadas.</b>",
+    "g.wf.h": "Wifi y cable: <code>sudo beto wifi</code>",
+    "g.wf": "El cable es lo más estable para un servidor, pero una computadora sin cable puede usar wifi. <code>sudo beto wifi</code> muestra las redes cercanas con su señal, pide la contraseña sin mostrarla y prueba la conexión antes de guardarla. Si la contraseña está mal, nada cambia. Funciona con WPA2, WPA3 y redes ocultas, y se reconecta sola después de reiniciar. Si no hay cable, <code>sudo beto setup</code> también lo ofrece.",
+    "g.wf.cmd": "<span class=\"d\">$</span> sudo beto wifi                   <span class=\"d\"># elegir una red</span>\n" +
+      "<span class=\"d\">$</span> sudo beto wifi connect \"Casa\"    <span class=\"d\"># conectarse por nombre</span>\n" +
+      "<span class=\"d\">$</span> beto wifi status                 <span class=\"d\"># red, señal e IP</span>\n" +
+      "<span class=\"d\">$</span> sudo beto wifi forget            <span class=\"d\"># olvidar la red guardada</span>",
+    "g.wf.net": "<b>Los puertos de cable siempre están listos.</b> Si BetoOS se instaló por wifi, conectar un cable después funciona sin configurar nada, incluso con adaptadores de red USB. Si hay cable y wifi a la vez, el servidor usa el cable y deja el wifi de respaldo: si se desconecta el cable, sigue por wifi en segundos. Los puertos que ya están configurados, por ejemplo con una IP fija, nunca se cambian.",
+    "g.wf.hw": "La ISO incluye firmware para las tarjetas wifi más comunes: Intel, Realtek, MediaTek, Qualcomm Atheros y Broadcom. Si una tarjeta necesita algo más, <code>beto wifi</code> lo dice.",
     "g.hw.h": "Inventario de hardware: <code>beto hardware</code>",
     "g.hw": "Un solo reporte con el modelo y el número de serie (el service tag en equipos Dell), la versión de BIOS, el estado de Secure Boot, el CPU y su temperatura, cada ranura de memoria (ocupada o vacía), cada disco con su salud, los adaptadores de red con su velocidad y los gráficos. Útil al planear una ampliación de memoria o de almacenamiento.",
     "g.hw.cmd": "<span class=\"d\">$</span> beto hardware\n<span class=\"d\">$</span> sudo beto hardware  <span class=\"d\"># agrega número de serie, ranuras de memoria y salud de discos</span>",
@@ -174,7 +182,7 @@
       "<span class=\"d\"># crontab -e</span>\n*/10 * * * * /home/usuario/revisar-sitio.sh",
     "g.no.free": "El servicio público ntfy.sh es gratuito para uso normal y solo limita la cantidad de mensajes por dirección y por día; BetoOS envía muy pocos. En su lugar puede usarse un servidor ntfy propio con <code>sudo beto notify set server https://…</code>. Mantén el tema en privado, ya que cualquier persona que lo conozca puede leer los avisos.",
     "g.bk.h": "Respaldos con límites de espacio: <code>beto backup</code>",
-    "g.bk": "También está <b>desactivado</b> hasta que lo configures. Guarda <code>/etc</code>, <code>/home</code>, <code>/root</code>, la configuración de BetoOS y la lista de paquetes instalados en un solo archivo comprimido, en una memoria USB o disco externo (ext4, exFAT, FAT32 o NTFS). El disco solo se monta mientras se ejecuta un respaldo.",
+    "g.bk": "También está <b>desactivado</b> hasta que lo configures. Guarda <code>/etc</code>, <code>/home</code>, <code>/root</code>, la configuración de BetoOS y la lista de paquetes instalados en un solo archivo comprimido, en una memoria USB o disco externo (ext4, exFAT, FAT32 o NTFS). El disco solo se monta mientras se ejecuta un respaldo. Si AzulDB está instalado, también incluye todas sus bases de datos, copiadas sin detener AzulDB.",
     "g.bk.steps": "<li>Conecta la memoria USB o el disco externo.</li>" +
       "<li>Ejecuta <code>sudo beto backup setup</code> y elige el disco, la cantidad de respaldos a conservar, el tamaño máximo y si se hará un respaldo cada noche a las 03:00.</li>" +
       "<li>El primer respaldo se crea de inmediato, y <code>beto status</code> muestra el más reciente en cada inicio de sesión.</li>",
@@ -199,7 +207,7 @@
     "g.le.h": "Aprender Linux: <code>beto learn</code>",
     "g.le": "Para quien empieza con Linux. <code>beto learn</code> muestra una hoja corta por tema con los comandos que importan y datos reales del servidor, como su dirección IP, el estado del firewall o el espacio libre en disco. <code>beto learn tour</code> es un recorrido guiado de unos 15 minutos: cada paso explica un comando, tú lo escribes y beto lo revisa antes de ejecutarlo.",
     "g.le.cmd": "<span class=\"d\">$</span> beto learn                 <span class=\"d\"># menú de temas</span>\n" +
-      "<span class=\"d\">$</span> beto learn network         <span class=\"d\"># también: files, software, services, disk, users</span>\n" +
+      "<span class=\"d\">$</span> beto learn network         <span class=\"d\"># también: files, software, services, disk, users, azuldb</span>\n" +
       "<span class=\"d\">$</span> beto learn tour            <span class=\"d\"># recorrido guiado, 22 pasos</span>\n" +
       "<span class=\"d\">$</span> beto learn tour 12         <span class=\"d\"># continuar desde el paso 12</span>",
     "g.le.note": "Durante el recorrido, <code>skip</code> pasa al siguiente paso y <code>quit</code> lo pausa y muestra desde qué paso continuar. La carpeta de práctica se borra al final, y la parte opcional de software instala un programa pequeño y lo vuelve a quitar, así que el servidor queda como estaba. Nada se ejecuta en segundo plano.",
@@ -214,7 +222,7 @@
       "<span class=\"d\">$</span> sudo azuldb config set db.access local <span class=\"d\"># también: private, public</span>\n" +
       "<span class=\"d\">$</span> sudo beto install azuldb               <span class=\"d\"># otra vez: ajusta el firewall</span>\n" +
       "<span class=\"d\">$</span> sudo beto remove azuldb                <span class=\"d\"># pregunta antes de borrar datos</span>",
-    "g.in.note": "Los parches de seguridad de PostgreSQL se instalan solos cada mañana y AzulDB se reinicia solo. AzulDB nunca se actualiza por su cuenta. <code>sudo beto remove azuldb</code> conserva los datos salvo que confirmes escribiendo <code>delete</code>, y quita solo lo que agregó <code>beto install</code>.",
+    "g.in.note": "Los parches de seguridad de PostgreSQL se instalan solos cada mañana y AzulDB se reinicia solo. AzulDB nunca se actualiza por su cuenta. <code>sudo beto remove azuldb</code> conserva los datos salvo que confirmes escribiendo <code>delete</code>, y quita solo lo que agregó <code>beto install</code>. <code>beto status</code> muestra si AzulDB está en marcha, <code>beto backup</code> incluye sus bases de datos y <code>beto learn azuldb</code> muestra sus comandos diarios.",
     "g.up.h": "Actualizaciones",
     "g.up": "Los parches de seguridad de Debian se instalan automáticamente cada día. El resto de las actualizaciones, incluidas las versiones nuevas de BetoOS y de <code>beto</code>, se aplican con el comando de actualización estándar. Cuando <code>beto status</code> indique <b>Reboot required</b>, reinicia en un momento conveniente.",
     "g.up.cmd": "<span class=\"d\">$</span> sudo apt update &amp;&amp; sudo apt full-upgrade\n<span class=\"d\">$</span> sudo reboot          <span class=\"d\"># solo cuando beto status lo solicite</span>",
@@ -231,16 +239,16 @@
     "inst.c2h": "Probado en",
     "inst.c2": "<li>Dell OptiPlex 3060 (Intel Core i3 de 8.ª generación, 8 GB, SSD SATA)</li><li>QEMU/KVM con UEFI y Secure Boot activado</li><li>VirtualBox 7.2 con “Habilitar EFI” activado en la configuración de la máquina virtual</li>",
     "inst.s1h": "1. Descarga y verifica la ISO",
-    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.1.0-beta.1-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
+    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.2.0-beta.2-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
     "inst.s2h": "2. Grábala en una memoria USB con Rufus (Windows)",
     "inst.s2": "<li>Descarga <a href=\"https://rufus.ie/\">Rufus</a>, ábrelo y conecta la memoria USB.</li>" +
       "<li><b>Dispositivo</b>: selecciona la memoria USB. Confirma que sea la correcta, porque se borrará todo su contenido.</li>" +
-      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.1.0-beta.1-amd64.hybrid.iso</code>.</li>" +
+      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.2.0-beta.2-amd64.hybrid.iso</code>.</li>" +
       "<li>Deja las demás opciones como las configura Rufus. En modo DD no se usan el esquema de partición, el sistema de destino ni el sistema de archivos.</li>" +
       "<li>Haz clic en <b>EMPEZAR</b>. Rufus mostrará el aviso <i>“Se ha detectado una imagen ISOHybrid”</i>. Selecciona <b>Escribir en modo Imagen DD</b> y haz clic en <b>OK</b>.</li>" +
       "<li>Confirma el aviso de que se borrarán todos los datos de la memoria USB y espera a que la barra de estado indique <b>PREPARADO</b>.</li>" +
       "<li>Si después Windows pide formatear la memoria USB, haz clic en <b>Cancelar</b>. Es lo esperado, ya que Windows no puede leer el sistema de archivos de Linux de la memoria.</li>",
-    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.1.0-beta.1-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
+    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.2.0-beta.2-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
     "inst.s3h": "3. Prepara la computadora",
     "inst.s3": "<li>Entra a la configuración de la BIOS/UEFI (en equipos Dell, presiona <b>F2</b> al encender).</li>" +
       "<li>Configura <b>SATA Operation</b> en <b>AHCI</b> en lugar de RAID; de lo contrario, el instalador no detecta el disco.</li>" +
@@ -259,12 +267,12 @@
     "dlp.h": "Descargar BetoOS",
     "dlp.sub": "La ISO contiene el instalador y un sistema live. Grábala en una memoria USB y sigue la <a href=\"install.html\">guía de instalación</a>.",
     "dlp.latest": "// versión más reciente",
-    "dlp.date": "Beta pública · 14 de diciembre de 2026",
+    "dlp.date": "Beta pública · 18 de diciembre de 2026",
     "dlp.warn": "<strong>Versión beta.</strong> BetoOS funciona a diario en hardware real, pero todavía está en pruebas. <strong>La instalación borra todo el disco seleccionado</strong> sin una confirmación adicional. Pruébalo en una máquina virtual o en una computadora sin datos importantes.",
     "dlp.notes": "Notas de la versión",
     "dlp.pkgs": "Lista de paquetes",
     "dlp.copy": "copiar",
-    "dlp.meta": "1.0 GB · amd64 · base Debian 13 · Linux 6.12",
+    "dlp.meta": "1.1 GB · amd64 · base Debian 13 · Linux 6.12",
     "dlp.update": "<b>¿Ya usas BetoOS?</b> No necesitas la ISO. Actualiza el sistema instalado con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.",
 
     "hist.k": "// historial de versiones",
@@ -272,6 +280,14 @@
     "hist.d": "14 de diciembre de 2026",
     "hist.d15": "15 de diciembre de 2026",
     "hist.latest": "Más reciente",
+    "hist.d18": "18 de diciembre de 2026",
+    "hist.latestiso": "Más reciente, con ISO",
+    "hist.withiso": "Con ISO",
+    "hist.r122": "<li><code>sudo beto wifi</code>: se conecta a redes wifi (WPA2, WPA3 y redes ocultas), prueba la conexión antes de guardarla y se reconecta sola después de reiniciar. <code>beto setup</code> la ofrece cuando no hay cable.</li>" +
+      "<li>Los puertos de cable siempre están listos, aunque BetoOS se haya instalado por wifi. Con ambos conectados, el servidor usa el cable y sigue por wifi si se desconecta el cable.</li>" +
+      "<li>La ISO incluye firmware para tarjetas wifi Intel, Realtek, MediaTek, Qualcomm Atheros y Broadcom.</li>" +
+      "<li>AzulDB: <code>beto status</code> lo muestra, <code>beto backup</code> incluye todas sus bases de datos y <code>beto learn azuldb</code> muestra sus comandos diarios.</li>" +
+      "<li>ISO nueva. Un servidor que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.upd": "Solo actualización",
     "hist.first": "Primera beta pública",
     "hist.iso": "ISO más reciente",
