@@ -4,16 +4,11 @@
 (function () {
   var ES = {
     // Shared
-    "strip": "BetoOS está en <strong>beta pública</strong> (1.2.0-beta.2). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
+    "strip": "BetoOS está en <strong>beta pública</strong> (1.3.0-beta.1). Pruébalo en una computadora de repuesto o en una máquina virtual antes de depender de él.",
     "nav.home": "Inicio", "nav.guide": "Comando beto", "nav.install": "Instalar", "nav.download": "Descargar",
     "nav.azuldb": "AzulDB",
-    "iaz.k": "// opcional: una base de datos",
-    "iaz.h": "¿Necesitas una base de datos? AzulDB",
-    "iaz.p": "AzulDB es un servidor PostgreSQL listo para usar. BetoOS tiene su propio comando para instalarlo fácil y rápido: <code>sudo beto install azuldb</code> lo configura, pregunta quién se puede conectar y abre el firewall solo para esas redes. AzulDB también funciona en Debian, Windows y pronto en macOS, pero en BetoOS todo se hace por ti.",
-    "iaz.b": "AzulDB en BetoOS →",
     "az.k": "// software opcional",
     "az.h": "AzulDB en BetoOS",
-    "az.lead": "Un servidor de base de datos PostgreSQL listo para usar. BetoOS incluye su propio comando para instalarlo en minutos: <code>sudo beto install azuldb</code>.",
     "az.b1": "Instalarlo",
     "az.b2": "Sitio de AzulDB",
     "az.why.k": "// por qué en BetoOS",
@@ -44,7 +39,6 @@
     "az.d.c4": "# quitar AzulDB; tú eliges si se conservan los datos",
     "az.o.k": "// otros sistemas",
     "az.o.h": "¿No usas BetoOS?",
-    "az.o.sub": "AzulDB es un producto propio y no depende de BetoOS. Sin BetoOS, los pasos que <code>beto</code> automatiza se hacen a mano.",
     "az.o1h": "Debian 13",
     "az.o1": "Agrega el repositorio e instala el paquete como se explica en <a href=\"https://amatac96.github.io/azuldb-apt/\">azuldb-apt</a>. Las reglas del firewall quedan a tu cargo.",
     "az.o2h": "Windows",
@@ -57,74 +51,11 @@
     "foot.2": "BetoOS está basado en Debian, pero no está afiliado ni respaldado por el Proyecto Debian. Debian es una marca registrada de Software in the Public Interest, Inc.",
 
     // Home
-    "hero.h1": "Debian completo. Ligero. Hecho para homelabs.",
-    "hero.lead": "BetoOS es un sistema operativo de servidor para la consola, basado en Debian 13 “Trixie”. Se instala en pocos minutos, arranca con SSH habilitado, activa su firewall con una sola pregunta en <code>beto setup</code> y deja los recursos de la máquina para los servicios que ejecutes.",
-    "hero.dl": "Descargar",
-    "hero.see": "Ver pantallas",
-
-    "what.k": "// descripción",
-    "what.h": "Una base enfocada para un servidor en casa",
-    "what.sub": "BetoOS se creó como el sistema operativo de un equipo de homelab: una Dell OptiPlex con Intel Core i3, 8 GB de RAM y un SSD de 128 GB. Parte de Debian, toma las decisiones que un servidor sin pantalla necesita desde el primer día y no incluye nada más.",
-    "what.c1h": "Solo consola",
-    "what.c1": "Sin entorno de escritorio, sin Snap y sin servicios en segundo plano más allá de lo que requiere un servidor. El sistema ofrece una pantalla de inicio de sesión, acceso por SSH y un resumen del estado del servidor.",
-    "what.c2h": "Instalación guiada",
-    "what.c2": "El instalador solicita la distribución del teclado, el nombre del equipo, una cuenta de usuario y el disco de destino. Las particiones, los paquetes y los repositorios ya están configurados.",
-    "what.c3h": "Base Debian",
-    "what.c3": "Todos los paquetes provienen de Debian 13. Las actualizaciones de seguridad se instalan automáticamente desde Debian, y las actualizaciones de BetoOS llegan desde su propio repositorio firmado.",
-
-    "what.bh": "El comando <code>beto</code>",
-    "what.b": "BetoOS incluye <code>beto</code>, un solo comando para las tareas que un servidor en casa necesita con regularidad: un resumen del estado del servidor, la configuración inicial, un inventario de hardware, la revisión de los puertos abiertos, los avisos al celular, los respaldos en un disco externo, una introducción guiada a Linux para quien empieza y la base de datos opcional AzulDB, que se instala con un comando. Todo lo demás se administra con las herramientas estándar de Debian.",
-    "what.bbtn": "Ver todos los comandos →",
-
-    "look.k": "// pantallas",
-    "look.h": "Pantallas",
-    "look.t1": "tty1: pantalla de inicio de sesión",
-    "look.t2": "beto status (se muestra en cada inicio de sesión)",
-    "look.more": "Ver todos los comandos de beto →",
-
-    "in.k": "// software incluido",
-    "in.h": "Qué se instala",
-    "in.sub": "El sistema consta de unos 300 paquetes. Los siguientes se eligieron de forma deliberada; el resto son sus dependencias. La lista completa se publica con cada versión.",
-    "in.c1h": "Arranque y hardware",
-    "in.c1": "<li>Linux 6.12 (kernel de Debian 13)</li><li>shim y GRUB firmados para Secure Boot</li><li>Microcódigo de Intel y firmware para tarjetas de red por cable y wifi</li><li>systemd, LVM</li>",
-    "in.c2h": "Acceso remoto y seguridad",
-    "in.c2": "<li>Servidor OpenSSH</li><li>sudo</li><li>Firewall ufw, con SSH siempre permitido</li><li>Actualizaciones de seguridad de Debian automáticas</li><li>Avisos al celular y respaldos, desactivados hasta que los habilites</li>",
-    "in.c3h": "Herramientas de administración",
-    "in.c4h": "Distribución del disco",
-    "in.c4": "<li><code>EFI</code> 512 MB</li><li><code>/boot</code> 1 GB</li><li>Grupo de volúmenes LVM <code>betoos-vg</code>: 4 GB de swap y el espacio restante para <code>/</code></li>",
-    "in.c5h": "Actualizaciones",
-    "in.c5": "<li>Los parches de seguridad de Debian se instalan cada día, sin reinicios automáticos</li><li>Todo lo demás, incluido BetoOS: <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></li><li>Los paquetes de BetoOS están firmados y se distribuyen desde <a href=\"https://amatac96.github.io/betoos-apt/\">su propio repositorio APT</a></li>",
-
-    "for.k": "// casos de uso",
-    "for.h": "Diseñado para homelabs",
-    "for.sub": "Un punto de partida limpio para un equipo que funciona sin supervisión y se administra por SSH.",
-    "for.c1h": "Bases de datos",
-    "for.c1": "BetoOS está pensado como base para servidores PostgreSQL. Desde la versión 1.2, <a href=\"azuldb.html\">AzulDB</a> se instala con <code>sudo beto install azuldb</code>.",
-    "for.c2h": "Servicios propios",
-    "for.c2": "Carpetas compartidas, respaldos, aplicaciones web pequeñas y domótica, instalados sobre una base conocida y mínima.",
-    "for.c3h": "Aprendizaje",
-    "for.c3": "Un servidor Debian estándar sin capas adicionales, adecuado para aprender administración de Linux en hardware antiguo.",
-
-    "cmp.k": "// comparación",
-    "cmp.h": "Comparado con Debian y Ubuntu Server",
-    "cmp.table": "<tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr>" +
-      "<tr><td>Preguntas del instalador</td><td>Teclado, nombre del equipo, usuario, contraseña, disco</td><td>Muchas (espejo, tareas, particiones)</td><td>Varias (red, almacenamiento, snaps)</td></tr>" +
-      "<tr><td>Particiones</td><td>Preconfiguradas (LVM)</td><td>Las elige el usuario</td><td>Las elige el usuario</td></tr>" +
-      "<tr><td>SSH en el primer arranque</td><td class=\"yes\">Sí</td><td>Opcional</td><td>Opcional</td></tr>" +
-      "<tr><td>Firewall</td><td class=\"yes\">ufw instalado, se activa con una pregunta</td><td class=\"no\">No se instala</td><td>ufw instalado, desactivado</td></tr>" +
-      "<tr><td>Actualizaciones de seguridad automáticas</td><td class=\"yes\">Sí, solo seguridad de Debian</td><td class=\"no\">No</td><td class=\"yes\">Sí</td></tr>" +
-      "<tr><td>Resumen del servidor al iniciar sesión</td><td class=\"yes\">Sí (<code>beto status</code>)</td><td class=\"no\">No</td><td>Sí (motd)</td></tr>" +
-      "<tr><td>Respaldos</td><td class=\"yes\">Incluidos, con límites de espacio (<code>beto backup</code>)</td><td class=\"no\">Requiere otra herramienta</td><td class=\"no\">Requiere otra herramienta</td></tr>" +
-      "<tr><td>Avisos al celular</td><td class=\"yes\">Incluidos, mediante ntfy (<code>beto notify</code>)</td><td class=\"no\">No</td><td class=\"no\">No</td></tr>" +
-      "<tr><td>Snap y cloud-init</td><td class=\"no\">No</td><td class=\"no\">No</td><td>Sí</td></tr>" +
-      "<tr><td>Compatibilidad de hardware</td><td>Probado en una PC y en máquinas virtuales</td><td class=\"yes\">Muy amplia</td><td class=\"yes\">Muy amplia</td></tr>",
-    "cmp.cap": "Debian y Ubuntu son compatibles con mucho más hardware y ofrecen soporte a largo plazo. BetoOS está dirigido a quienes prefieren Debian y quieren un servidor listo para usar después de la instalación.",
-
     "lic.k": "// licencia",
     "lic.h": "Licencia y código fuente",
     "lic.p1": "Los componentes de BetoOS (el comando <code>beto</code>, el paquete <code>betoos-base</code> y la configuración de construcción) se publican bajo la <a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">Licencia Pública General de GNU v3.0</a>. Puedes usarlos, estudiarlos, compartirlos y modificarlos.",
     "lic.p2": "La ISO también contiene paquetes de Debian, cada uno con su propia licencia de software libre (GPL, LGPL, MIT, BSD y otras). Sus licencias se encuentran en <code>/usr/share/doc/*/copyright</code> en cualquier sistema instalado.",
-    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.2.0-beta.2/betoos-1.2.0-beta.2-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
+    "lic.p3": "<b>Código fuente.</b> El código fuente de cada paquete de Debian de esta versión está disponible en <a href=\"https://sources.debian.org/\">sources.debian.org</a> y <a href=\"https://snapshot.debian.org/\">snapshot.debian.org</a>, con las versiones exactas de la <a href=\"https://github.com/amatac96/BetoOSweb/releases/download/v1.3.0-beta.1/betoos-1.3.0-beta.1-amd64.packages.txt\">lista de paquetes</a>. Durante al menos tres años después de esta versión, también puede solicitarse una copia del código fuente completo correspondiente <a href=\"https://github.com/amatac96/BetoOSweb/issues\">abriendo un issue</a>.",
     "lic.p4": "Se ofrece “tal cual”, sin garantía de ningún tipo. Consulta la licencia para más detalles.",
 
     // Guide
@@ -239,16 +170,16 @@
     "inst.c2h": "Probado en",
     "inst.c2": "<li>Dell OptiPlex 3060 (Intel Core i3 de 8.ª generación, 8 GB, SSD SATA)</li><li>QEMU/KVM con UEFI y Secure Boot activado</li><li>VirtualBox 7.2 con “Habilitar EFI” activado en la configuración de la máquina virtual</li>",
     "inst.s1h": "1. Descarga y verifica la ISO",
-    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.2.0-beta.2-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
+    "inst.s1": "Descarga la ISO desde la <a href=\"download.html\">página de descarga</a>. Para verificarla en Windows, abre PowerShell en tu carpeta de Descargas y ejecuta <code>Get-FileHash .\\betoos-1.3.0-beta.1-amd64.hybrid.iso</code>. El resultado debe coincidir con el SHA-256 publicado en la página de descarga.",
     "inst.s2h": "2. Grábala en una memoria USB con Rufus (Windows)",
     "inst.s2": "<li>Descarga <a href=\"https://rufus.ie/\">Rufus</a>, ábrelo y conecta la memoria USB.</li>" +
       "<li><b>Dispositivo</b>: selecciona la memoria USB. Confirma que sea la correcta, porque se borrará todo su contenido.</li>" +
-      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.2.0-beta.2-amd64.hybrid.iso</code>.</li>" +
+      "<li><b>Elección de arranque</b>: haz clic en <b>SELECCIONAR</b> y elige <code>betoos-1.3.0-beta.1-amd64.hybrid.iso</code>.</li>" +
       "<li>Deja las demás opciones como las configura Rufus. En modo DD no se usan el esquema de partición, el sistema de destino ni el sistema de archivos.</li>" +
       "<li>Haz clic en <b>EMPEZAR</b>. Rufus mostrará el aviso <i>“Se ha detectado una imagen ISOHybrid”</i>. Selecciona <b>Escribir en modo Imagen DD</b> y haz clic en <b>OK</b>.</li>" +
       "<li>Confirma el aviso de que se borrarán todos los datos de la memoria USB y espera a que la barra de estado indique <b>PREPARADO</b>.</li>" +
       "<li>Si después Windows pide formatear la memoria USB, haz clic en <b>Cancelar</b>. Es lo esperado, ya que Windows no puede leer el sistema de archivos de Linux de la memoria.</li>",
-    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.2.0-beta.2-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
+    "inst.s2linux": "En Linux o macOS, usa <code>sudo dd if=betoos-1.3.0-beta.1-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress</code> en lugar de Rufus, y reemplaza <code>/dev/sdX</code> por la memoria USB.",
     "inst.s3h": "3. Prepara la computadora",
     "inst.s3": "<li>Entra a la configuración de la BIOS/UEFI (en equipos Dell, presiona <b>F2</b> al encender).</li>" +
       "<li>Configura <b>SATA Operation</b> en <b>AHCI</b> en lugar de RAID; de lo contrario, el instalador no detecta el disco.</li>" +
@@ -279,7 +210,6 @@
     "hist.h": "Historial de versiones",
     "hist.d": "14 de diciembre de 2026",
     "hist.d15": "15 de diciembre de 2026",
-    "hist.latest": "Más reciente",
     "hist.d18": "18 de diciembre de 2026",
     "hist.latestiso": "Más reciente, con ISO",
     "hist.withiso": "Con ISO",
@@ -290,7 +220,6 @@
       "<li>ISO nueva. Un servidor que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
     "hist.upd": "Solo actualización",
     "hist.first": "Primera beta pública",
-    "hist.iso": "ISO más reciente",
     "hist.notes": "Notas de la versión e ISO",
     "hist.r120": "<li><code>sudo beto install azuldb</code>: instala la base de datos AzulDB (PostgreSQL 19) desde su propio repositorio firmado, la configura y abre el firewall solo para el acceso que elijas: este servidor, red local y Tailscale, o internet.</li>" +
       "<li><code>sudo beto remove azuldb</code>: la quita, pregunta antes de borrar datos y quita solo lo que agregó <code>beto install</code>.</li>" +
@@ -314,7 +243,121 @@
       "<li>Compatibilidad con Secure Boot mediante shim y GRUB firmados por Debian.</li>" +
       "<li>Servidor OpenSSH, firewall ufw, sudo y actualizaciones de seguridad de Debian automáticas.</li>" +
       "<li><code>beto status</code> y <code>beto setup</code>.</li>" +
-      "<li>Repositorio de paquetes de BetoOS firmado.</li>"
+      "<li>Repositorio de paquetes de BetoOS firmado.</li>",
+    // Home (2026 redesign), desktop page, AzulDB screenshots
+    "nav.desktop": "Escritorio",
+    "h.h1": "Debian completo.<br>Ligero.<br><span class=\"g\">Hecho para homelabs.</span>",
+    "h.shot": "tty1: beto status al iniciar sesión",
+    "p.core": "LA BASE",
+    "p.opt": "OPCIONAL",
+    "p.c1h": "Servidor",
+    "p.c2h": "Escritorio",
+    "n.ram": "de RAM en reposo",
+    "n.pkgs": "paquetes, todos de Debian",
+    "n.note": "Medido en una máquina virtual con 1.3.0-beta.1, sin el escritorio ni AzulDB.",
+    "s.cmds": "<div><code>beto status</code><span>Red, memoria, salud del disco, firewall y actualizaciones</span></div><div><code>sudo beto setup</code><span>Zona horaria, red, firewall, alertas y respaldos</span></div><div><code>sudo beto wifi</code><span>Conectarse a una red wifi</span></div><div><code>sudo beto ports</code><span>Puertos abiertos y quién puede entrar</span></div><div><code>sudo beto backup run</code><span>Respaldar a una memoria USB o disco externo</span></div><div><code>sudo beto notify setup</code><span>Alertas en tu celular con ntfy</span></div><div><code>beto hardware</code><span>Modelo, CPU, ranuras de memoria y discos</span></div><div><code>beto learn</code><span>Una introducción guiada a Linux</span></div>",
+    "d.shot": "BetoOS Desktop",
+    "u.k": "// para qué sirve",
+    "u.c1h": "Bases de datos",
+    "u.c2h": "Servicios propios",
+    "u.c3h": "Aprender Linux",
+    "u.c4h": "Equipos viejos",
+    "c.k": "// comparación",
+    "c.table": "<tr><th></th><th>BetoOS</th><th>Debian 13 netinst</th><th>Ubuntu Server</th></tr><tr><td>Preguntas del instalador</td><td>5</td><td>Muchas</td><td>Varias</td></tr><tr><td>SSH en el primer arranque</td><td class=\"yes\">Sí</td><td>Opcional</td><td>Opcional</td></tr><tr><td>Firewall</td><td class=\"yes\">Activo con una pregunta</td><td class=\"no\">No instalado</td><td>Instalado, apagado</td></tr><tr><td>Parches de seguridad automáticos</td><td class=\"yes\">Sí</td><td class=\"no\">No</td><td class=\"yes\">Sí</td></tr><tr><td>Respaldos y alertas al celular</td><td class=\"yes\">Incluidos</td><td class=\"no\">Herramientas aparte</td><td class=\"no\">Herramientas aparte</td></tr><tr><td>Escritorio</td><td class=\"yes\">Opcional, un comando para poner o quitar</td><td>Se elige al instalar</td><td class=\"no\">Instalación aparte</td></tr><tr><td>Snap y cloud-init</td><td class=\"no\">No</td><td class=\"no\">No</td><td>Sí</td></tr><tr><td>Hardware probado</td><td>Una PC y máquinas virtuales</td><td class=\"yes\">Muy amplio</td><td class=\"yes\">Muy amplio</td></tr>",
+    "cta.dl": "Descargar 1.3.0-beta.1",
+    "cta.guide": "Guía de instalación",
+    "foot.lic": "Licencia y código fuente",
+    "foot.rel": "Todas las versiones",
+    "foot.repo": "Repositorio de paquetes",
+    "az.f0": "Capturas por SSH de una máquina virtual con BetoOS 1.3.0-beta.1.",
+    "az.f1": "<b>Tres preguntas.</b> El puerto, quién se puede conectar y una contraseña. Antes pregunta el idioma.",
+    "az.f2": "<b>Listo.</b> El firewall abre el puerto de la base de datos solo para las redes que elegiste.",
+    "az.f3": "<b>azuldb status.</b> Versión, carpeta de datos, acceso y si está funcionando.",
+    "az.f4": "<b>beto ports.</b> AzulDB aparece por su nombre, con quién puede conectarse.",
+    "dk.tag": "OPCIONAL · DESDE 1.3",
+    "dk.shot": "BetoOS Desktop: barra abajo",
+    "dk.n1": "de descarga",
+    "dk.n3": "de RAM en reposo",
+    "dk.n4": "comando para quitarlo",
+    "dk.note": "Medido en una máquina virtual. Para instalarlo se necesitan unos 6 GB libres.",
+    "dk.g.k": "// pantallas",
+    "dk.c.k": "// desde la consola",
+    "dk.c.cmds": "<div><code>beto desktop</code><span>Muestra el aspecto actual</span></div><div><code>beto desktop layout dock</code><span>Un dock flotante (o <code>bar</code>, la de fábrica)</span></div><div><code>beto desktop effects solid</code><span>Barra y dock sólidos (o <code>transparent</code>)</span></div><div><code>beto desktop accent blue</code><span>Verde, azul, ámbar o morado</span></div>",
+    "dk.r.k": "// de vuelta a la consola",
+    "dk.r.shot": "Después de quitarlo: otra vez la consola",
+    "hist.r130": "<li><code>sudo beto install desktop</code>: un escritorio GNOME opcional con el estilo de BetoOS, Firefox, Archivos, Software con Flathub y la app de BetoOS. Wifi, Bluetooth, sonido, impresoras y memorias USB funcionan desde el escritorio. <a href=\"desktop.html\">Más sobre el escritorio</a>.</li><li><code>sudo beto remove desktop</code>: quita todo lo que instaló el escritorio y deja el servidor exactamente como estaba, red incluida. Se niega a ejecutarse desde dentro del escritorio.</li><li><code>beto desktop</code>: barra o dock, sólido o transparente, y el color de acento, desde la consola.</li><li><code>beto status</code> cuenta las actualizaciones igual que <code>apt list --upgradable</code>.</li><li>ISO nuevo. Un servidor que ya tiene BetoOS recibe esta versión con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.</li>",
+    // Professional copy (rev 2)
+    "h.lead": "BetoOS es un sistema operativo de servidor basado en Debian 13, diseñado para convertir cualquier computadora en un servidor doméstico confiable. Se instala en minutos, se administra desde cualquier lugar por SSH y deja todos los recursos para los servicios que importan.",
+    "h.dl": "Descargar BetoOS",
+    "h.see": "Conoce sus funciones",
+    "p.k": "// la plataforma",
+    "p.h": "Una base sólida. Lista para crecer contigo.",
+    "p.sub": "Cada instalación comienza como un servidor limpio y enfocado. Cuando tus necesidades cambien, agrega un escritorio completo o una base de datos ya configurada con un solo comando, y quítalos con la misma facilidad.",
+    "p.c1": "Rápido, seguro y fácil de administrar. SSH, firewall, actualizaciones de seguridad automáticas, respaldos y alertas al celular, listos desde el primer arranque.",
+    "p.c1go": "Conoce el servidor →",
+    "p.c2": "Un escritorio GNOME moderno con el diseño de BetoOS, para equipos que también necesitan pantalla. Tu servidor sigue funcionando debajo.",
+    "p.c2go": "Conoce el escritorio →",
+    "p.c3": "PostgreSQL 19, diseñado junto con BetoOS para trabajar como uno solo. Seguro desde el primer minuto, con acceso limitado a las redes que elijas.",
+    "p.c3go": "Conoce AzulDB →",
+    "n.disk": "en disco tras la instalación",
+    "n.q": "preguntas para instalar",
+    "s.k": "// servidor",
+    "s.h": "Todo lo que un servidor doméstico necesita. Nada más.",
+    "s.p": "BetoOS toma desde el primer día las decisiones que un servidor necesita, para que te concentres en lo que quieres ejecutar. Revisa el estado de todo el sistema con <code>beto status</code> y resuelve las tareas diarias con un solo comando.",
+    "s.list": "<li>Acceso remoto seguro con SSH</li><li>Firewall activado en un paso</li><li>Parches de seguridad de Debian cada día</li><li>Respaldos automáticos a discos externos</li><li>Alertas al instante en tu celular</li><li>Red por cable y wifi</li>",
+    "s.btn": "Conoce el comando beto →",
+    "d.k": "// escritorio",
+    "d.h": "Un escritorio completo, cuando lo necesites.",
+    "d.sub": "Convierte tu servidor en una computadora completa con un solo comando. Wifi, Bluetooth, sonido, impresoras y memorias USB funcionan desde el primer momento, mientras todos los servicios del servidor siguen activos. ¿Cambiaste de opinión? Un comando te regresa a la consola.",
+    "d.t1": "<b>App de BetoOS.</b> La salud de tu servidor de un vistazo.",
+    "d.t2": "<b>Configuración.</b> Wifi, Bluetooth, sonido e impresoras en un solo lugar.",
+    "d.t3": "<b>A tu manera.</b> Una barra inferior o un dock flotante.",
+    "d.more": "Conoce BetoOS Desktop →",
+    "a.k": "// base de datos",
+    "a.h": "AzulDB. Diseñado junto con BetoOS.",
+    "a.p": "AzulDB es un servidor PostgreSQL 19 desarrollado a la par de BetoOS para que ambos funcionen como un solo sistema. Un solo comando lo instala, lo configura y abre el firewall solo para las redes que elijas, sin configuración manual.",
+    "a.list": "<li>Privado por defecto: red de casa y Tailscale</li><li>Parches de seguridad de PostgreSQL automáticos</li><li>Todas las bases incluidas en <code>beto backup</code></li><li>Su estado en vivo en <code>beto status</code></li>",
+    "a.also": "AzulDB también está disponible por separado para Debian y Windows, y pronto para macOS. <a href=\"https://amatac96.github.io/AzulDBweb/\">Visita el sitio de AzulDB</a>.",
+    "a.btn": "AzulDB en BetoOS →",
+    "u.h": "Hecho para el servidor de tu casa",
+    "u.sub": "Una base confiable para una computadora que trabaja todo el día y se administra a distancia.",
+    "u.c1": "PostgreSQL con AzulDB, accesible solo desde tu red.",
+    "u.c2": "Archivos, respaldos, aplicaciones web y domótica sobre una base limpia.",
+    "u.c3": "Debian puro, con <code>beto learn</code> para guiar tus primeros pasos.",
+    "u.c4": "Dale una segunda vida a una PC antigua como un servidor capaz.",
+    "c.h": "Cómo se compara BetoOS",
+    "c.cap": "Debian y Ubuntu funcionan en mucho más hardware y ofrecen soporte a largo plazo. BetoOS está pensado para quien prefiere Debian y quiere un servidor listo para usar desde el primer arranque.",
+    "cta.h": "Empieza tu homelab hoy.",
+    "cta.p": "Descarga el ISO de 1.1 GB, con el instalador y un sistema en vivo. Te recomendamos probarlo primero en una máquina virtual.",
+    "dk.h1": "El poder de un servidor.<br>La comodidad de un escritorio.",
+    "dk.sub": "BetoOS Desktop agrega un escritorio GNOME moderno a tu servidor con un solo comando. Todos los servicios siguen funcionando exactamente igual, y cuando ya no lo necesites, un comando lo quita por completo.",
+    "dk.n2": "de espacio en disco",
+    "dk.i.k": "// incluido",
+    "dk.i.h": "Todo lo que necesitas, listo desde el inicio",
+    "dk.i.p": "GNOME en Wayland con un diseño cuidado de BetoOS: tema oscuro, acentos verdes, la tipografía Inter e íconos Reversal. Abre directo en tu escritorio, listo para trabajar.",
+    "dk.i.list": "<li>Navegador Firefox</li><li>Archivos, con memorias USB</li><li>Terminal y editor de texto</li><li>Visores de imágenes, PDF y video</li><li>Centro de software con Flathub</li><li>Wifi, Bluetooth, sonido e impresoras</li>",
+    "dk.i.cap": "<b>Aplicaciones.</b> Todas tus apps y ventanas abiertas, a un clic.",
+    "dk.a.k": "// app de BetoOS",
+    "dk.a.h": "Tu servidor, de un vistazo",
+    "dk.a.p": "La app de BetoOS lleva todo lo que muestra <code>beto status</code> a una ventana clara y sencilla: sistema, red, firewall, actualizaciones y respaldos. También te permite personalizar el escritorio.",
+    "dk.a.list": "<li>Actualiza con un clic</li><li>Respalda al instante</li><li>Estado de cable, wifi y Tailscale</li><li>Diseño y color de acento</li>",
+    "dk.a.cap": "<b>App de BetoOS.</b> La vista de inicio.",
+    "dk.g.h": "Míralo en acción",
+    "dk.g.sub": "Capturas de BetoOS 1.3.0-beta.1 en una máquina virtual.",
+    "dk.g1": "<b>Inicio de sesión.</b> Una pantalla limpia con el logo de BetoOS.",
+    "dk.g2": "<b>Dock.</b> Un dock flotante, si lo prefieres a la barra.",
+    "dk.g3": "<b>Wifi.</b> Las redes configuradas con <code>beto wifi</code> pasan solas al escritorio.",
+    "dk.g4": "<b>Memorias USB.</b> Se abren en Archivos en cuanto las conectas.",
+    "dk.g5": "<b>Firefox.</b> Un navegador web completo, incluido.",
+    "dk.g6": "<b>Software.</b> Miles de aplicaciones desde Flathub.",
+    "dk.c.h": "Personalízalo desde la terminal",
+    "dk.c.p": "La apariencia pertenece a tu usuario, así que no necesitas <code>sudo</code>. Las mismas opciones están en la app de BetoOS.",
+    "dk.r.h": "Quítalo sin dejar rastro",
+    "dk.r.p": "Antes de instalar, BetoOS guarda una foto de tu servidor. Al quitar el escritorio lo restaura con exactitud: los mismos paquetes, la misma configuración de red y el inicio de sesión en consola.",
+    "dk.r.list": "<li>beto, los respaldos y AzulDB siguen activos</li><li>SSH y Tailscale quedan intactos</li><li>El wifi vuelve a <code>beto wifi</code></li><li>Protegido contra quitarlo desde el escritorio</li>",
+    "dk.hw": "<b>Hardware.</b> BetoOS Desktop se probó en máquinas virtuales, incluyendo wifi, Bluetooth, sonido, memorias USB e impresoras. Las pruebas en laptops con gráficos híbridos están en curso. Requiere BetoOS 1.3 o posterior: actualiza con <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>.",
+    "az.lead": "Un servidor de base de datos PostgreSQL diseñado junto con BetoOS para trabajar como un solo sistema. BetoOS lo instala en minutos con un solo comando: <code>sudo beto install azuldb</code>.",
+    "az.o.sub": "AzulDB también es un producto independiente. Funciona en otros sistemas, donde los pasos que <code>beto</code> automatiza se hacen a mano."
   };
 
   function meta(name) {
